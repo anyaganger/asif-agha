@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Asif Agha — Professor of Anthropology at the University of Pennsylvania. Director of the Penn Semiotics Lab. Editor-in-Chief of Signs and Society.">
+    <title>Asif Agha — Professor of Anthropology, University of Pennsylvania</title>
+
+    <!-- Times-New-Roman-style serifs with elegant variation -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* DESIGN TOKENS */
+        :root {
+            --maroon-deep: #5a1421;
+            --maroon: #7a1a2e;
+            --maroon-bright: #9c2541;
+            --crimson: #b8324c;
+            --orange-warm: #d97742;
+            --orange-burnt: #c65d3c;
+            --terracotta: #b85c3a;
+            --orange-bright: #ff9966;
+            --cream: #f8efe2;
+            --cream-light: #fdf8ee;
+            --cream-warm: #f5e8d3;
+            --paper: #fcf7ec;
+            --ink: #2a1a1a;
+            --ink-soft: #4a3434;
+            --line: #d8c4a8;
+            --shadow-warm: rgba(122, 26, 46, 0.08);
+            --shadow-deep: rgba(42, 26, 26, 0.12);
+            --font-display: 'Playfair Display', 'Times New Roman', Times, serif;
+            --font-body: 'EB Garamond', 'Times New Roman', Georgia, serif;
+            --font-accent: 'Cormorant Garamond', 'Times New Roman', serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+        body {
+            font-family: var(--font-body);
+            font-size: 19px; line-height: 1.65;
+            color: var(--ink); background: var(--paper);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        ::selection { background: var(--maroon); color: var(--cream-light); }
+        a { color: var(--maroon-bright); text-decoration: none; transition: color 0.25s ease; }
+        a:hover { color: var(--orange-burnt); }
+        img { max-width: 100%; display: block; }
+
+        /* NAV */
+        nav.topnav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+            background: rgba(252, 247, 236, 0.85);
+            border-bottom: 1px solid transparent;
+            transition: all 0.4s ease;
+        }
+        nav.topnav.scrolled {
+            background: rgba(252, 247, 236, 0.96);
+            border-bottom-color: var(--line);
+            box-shadow: 0 2px 20px var(--shadow-warm);
+        }
+        nav.topnav .nav-inner {
+            max-width: 1400px; margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+        }
+        .nav-brand {
+            font-family: var(--font-display);
+            font-size: 1.15rem; font-weight: 700;
+            color: var(--maroon-deep);
+            letter-spacing: 0.05em; text-transform: uppercase;
+        }
+        .nav-brand .dot { color: var(--orange-burnt); }
+        .nav-links { display: flex; gap: 0.25rem; list-style: none; flex-wrap: wrap; }
+        .nav-links a {
+            display: block; padding: 0.5rem 1rem;
+            font-family: var(--font-accent);
+            font-size: 1rem; font-weight: 500;
+            color: var(--ink-soft); border-radius: 4px; position: relative;
+        }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: 0.3rem; left: 50%;
+            width: 0; height: 2px; background: var(--orange-burnt);
+            transition: all 0.3s ease; transform: translateX(-50%);
+        }
+        .nav-links a:hover { color: var(--maroon-deep); }
+        .nav-links a:hover::after { width: 60%; }
+        .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 0.5rem; }
+        .nav-toggle span {
+            display: block; width: 26px; height: 2px;
+            background: var(--maroon-deep); margin: 5px 0; transition: 0.3s;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh; position: relative;
+            display: flex; align-items: center;
+            padding: 8rem 2rem 6rem; overflow: hidden;
+            isolation: isolate;
+        }
+        .hero::before {
+            content: '';
+            position: absolute; inset: 0;
+            background-image: url('bg-yurt.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: -2;
+            filter: saturate(1.05) brightness(0.92);
+        }
+        .hero::after {
+            content: '';
+            position: absolute; inset: 0;
+            background:
+                /* Left-side dark gradient for text legibility — fades to transparent over the photo */
+                linear-gradient(95deg, rgba(30,10,12,0.78) 0%, rgba(30,10,12,0.55) 25%, rgba(30,10,12,0.25) 50%, rgba(30,10,12,0.05) 75%, transparent 100%),
+                /* Subtle bottom fade so the hero blends into the next section */
+                linear-gradient(180deg, transparent 65%, rgba(252,247,236,0.35) 100%);
+            z-index: -1;
+        }
+        .hero-inner {
+            max-width: 1400px; margin: 0 auto; width: 100%;
+            display: grid; grid-template-columns: 1.4fr 1fr;
+            gap: 5rem; align-items: center; position: relative; z-index: 2;
+        }
+        .hero-eyebrow {
+            font-family: var(--font-accent);
+            font-size: 1rem; letter-spacing: 0.3em;
+            text-transform: uppercase; color: var(--orange-bright);
+            margin-bottom: 1.5rem;
+            text-shadow: 0 1px 6px rgba(42,15,15,0.65);
+            font-weight: 600;
+            opacity: 0; animation: fadeInUp 0.9s 0.1s ease forwards;
+        }
+        .hero-eyebrow::before {
+            content: ''; display: inline-block;
+            width: 40px; height: 1px;
+            background: var(--orange-bright);
+            vertical-align: middle; margin-right: 1rem;
+        }
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(3.5rem, 8vw, 7rem); line-height: 0.95;
+            font-weight: 700; color: var(--cream-light);
+            letter-spacing: -0.02em; margin-bottom: 2rem;
+            text-shadow: 0 4px 24px rgba(42,15,15,0.5);
+            opacity: 0; animation: fadeInUp 0.9s 0.25s ease forwards;
+        }
+        .hero h1 .accent { font-style: italic; font-weight: 400; color: var(--orange-bright); }
+        .hero-title {
+            font-family: var(--font-accent);
+            font-size: clamp(1.25rem, 2vw, 1.55rem);
+            color: var(--cream-warm); font-weight: 500; line-height: 1.4;
+            margin-bottom: 0.75rem;
+            text-shadow: 0 2px 10px rgba(42,15,15,0.55);
+            opacity: 0; animation: fadeInUp 0.9s 0.4s ease forwards;
+        }
+        .hero-affiliations {
+            font-family: var(--font-body);
+            font-size: 1.05rem; color: var(--cream-warm);
+            font-style: italic; line-height: 1.55;
+            margin-bottom: 2rem; max-width: 600px;
+            text-shadow: 0 1px 8px rgba(42,15,15,0.6);
+            opacity: 0.95;
+            animation: fadeInUp 0.9s 0.55s ease forwards;
+        }
+        .hero-roles {
+            display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 2.5rem;
+            opacity: 0; animation: fadeInUp 0.9s 0.7s ease forwards;
+        }
+        .hero-roles a {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            font-family: var(--font-accent);
+            font-size: 1.1rem; font-weight: 600;
+            color: var(--cream-light);
+            padding: 0.4rem 0;
+            border-bottom: 1px solid transparent;
+            width: fit-content; transition: all 0.3s ease;
+            text-shadow: 0 1px 8px rgba(42,15,15,0.6);
+        }
+        .hero-roles a::before {
+            content: '→'; color: var(--orange-warm);
+            font-size: 1.1rem; transition: transform 0.3s ease;
+        }
+        .hero-roles a:hover { color: var(--orange-warm); border-bottom-color: var(--orange-warm); }
+        .hero-roles a:hover::before { transform: translateX(4px); }
+
+        .hero-photo-wrap {
+            position: relative;
+            opacity: 0; animation: fadeInRight 1s 0.5s ease forwards;
+        }
+        .hero-photo-frame {
+            position: relative; border-radius: 8px; overflow: hidden;
+            box-shadow: 0 30px 60px var(--shadow-deep);
+            transform: rotate(1.5deg); transition: transform 0.5s ease;
+        }
+        .hero-photo-frame:hover { transform: rotate(0deg) scale(1.02); }
+        .hero-photo-frame img { width: 100%; display: block; filter: saturate(1.05) contrast(1.02); }
+        .hero-photo-decor {
+            position: absolute; border: 2px solid var(--orange-burnt);
+            border-radius: 8px; inset: -20px -20px 20px 20px; z-index: -1; opacity: 0.5;
+        }
+        .hero-photo-tag {
+            position: absolute; bottom: -20px; right: -10px;
+            background: var(--maroon-deep); color: var(--cream-light);
+            padding: 0.6rem 1.2rem;
+            font-family: var(--font-accent);
+            font-size: 0.95rem; letter-spacing: 0.15em; text-transform: uppercase;
+            border-radius: 3px; box-shadow: 0 8px 20px var(--shadow-warm);
+        }
+        .hero-scroll-cue {
+            position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+            font-family: var(--font-accent);
+            font-size: 0.85rem; letter-spacing: 0.3em; text-transform: uppercase;
+            color: var(--maroon-deep); opacity: 0.7;
+            display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+        }
+        .hero-scroll-cue::after {
+            content: ''; width: 1px; height: 30px;
+            background: var(--maroon-deep);
+            animation: scrollLine 2s infinite;
+        }
+
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInRight { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes scrollLine {
+            0% { transform: scaleY(0); transform-origin: top; }
+            50% { transform: scaleY(1); transform-origin: top; }
+            51% { transform-origin: bottom; }
+            100% { transform: scaleY(0); transform-origin: bottom; }
+        }
+
+        /* SECTIONS */
+        section.block { padding: 7rem 2rem; position: relative; }
+        .container { max-width: 1280px; margin: 0 auto; }
+        .section-head {
+            display: flex; align-items: baseline; gap: 1.5rem; margin-bottom: 4rem; flex-wrap: wrap;
+        }
+        .section-num {
+            font-family: var(--font-accent);
+            font-size: 1rem; color: var(--orange-burnt);
+            font-weight: 600; letter-spacing: 0.2em;
+        }
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.25rem, 4.5vw, 3.75rem);
+            font-weight: 700; color: var(--maroon-deep);
+            line-height: 1; letter-spacing: -0.01em;
+        }
+        .section-title em { font-weight: 400; color: var(--orange-burnt); }
+        .section-rule { flex: 1; min-width: 60px; height: 1px; background: var(--line); }
+
+        .reveal {
+            opacity: 0; transform: translateY(40px);
+            transition: opacity 0.9s ease, transform 0.9s ease;
+        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+
+        /* ABOUT */
+        #about { background: var(--paper); }
+        .about-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 5rem; align-items: start; }
+        .about-aside {
+            position: sticky; top: 100px;
+            padding: 2.5rem;
+            background: linear-gradient(135deg, var(--maroon-deep) 0%, var(--maroon) 100%);
+            color: var(--cream-light);
+            border-radius: 4px;
+            box-shadow: 0 20px 40px var(--shadow-warm);
+        }
+        .about-aside h3 {
+            font-family: var(--font-display);
+            font-size: 1.4rem; margin-bottom: 1.5rem;
+            color: var(--cream-warm);
+            border-bottom: 1px solid rgba(248, 239, 226, 0.2);
+            padding-bottom: 1rem;
+        }
+        .info-row { margin-bottom: 1.25rem; font-family: var(--font-body); font-size: 1.02rem; }
+        .info-label {
+            font-family: var(--font-accent);
+            font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase;
+            color: var(--orange-warm); display: block; margin-bottom: 0.25rem;
+        }
+        .info-value { color: var(--cream-light); }
+        .info-value a { color: var(--cream-warm); border-bottom: 1px solid rgba(245, 232, 211, 0.3); }
+        .info-value a:hover { color: var(--orange-warm); border-color: var(--orange-warm); }
+
+        .bio-prose p {
+            font-family: var(--font-body);
+            font-size: 1.15rem; line-height: 1.75;
+            margin-bottom: 1.5rem; color: var(--ink);
+        }
+        .bio-prose p:first-of-type::first-letter {
+            font-family: var(--font-display);
+            font-size: 4.5rem; font-weight: 700;
+            color: var(--maroon-deep);
+            float: left; line-height: 0.85;
+            margin: 0.3rem 0.6rem -0.3rem 0;
+        }
+        .bio-prose .pullquote {
+            font-family: var(--font-accent);
+            font-size: 1.5rem; line-height: 1.4;
+            font-style: italic; color: var(--maroon-deep);
+            border-left: 3px solid var(--orange-burnt);
+            padding: 0.5rem 0 0.5rem 2rem; margin: 2.5rem 0;
+        }
+
+        /* RESEARCH */
+        #research { background: linear-gradient(180deg, var(--paper) 0%, var(--cream) 50%, var(--paper) 100%); }
+        .research-intro {
+            max-width: 900px;
+            font-family: var(--font-accent);
+            font-size: 1.5rem; line-height: 1.5;
+            color: var(--ink); margin-bottom: 4rem; font-style: italic;
+        }
+        .research-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem; margin-bottom: 4rem;
+        }
+        .research-tile {
+            background: var(--cream-light); padding: 1.75rem 1.5rem;
+            border-radius: 3px; border: 1px solid var(--line);
+            position: relative; overflow: hidden; cursor: default;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .research-tile::before {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(135deg, var(--maroon-deep) 0%, var(--orange-burnt) 100%);
+            opacity: 0; transition: opacity 0.4s ease; z-index: 0;
+        }
+        .research-tile:hover {
+            transform: translateY(-4px); border-color: transparent;
+            box-shadow: 0 14px 30px var(--shadow-warm);
+        }
+        .research-tile:hover::before { opacity: 1; }
+        .research-tile:hover .tile-num,
+        .research-tile:hover .tile-label { color: var(--cream-light); }
+        .tile-num {
+            font-family: var(--font-accent);
+            font-size: 0.8rem; font-weight: 600;
+            color: var(--orange-burnt); letter-spacing: 0.2em;
+            display: block; margin-bottom: 0.5rem;
+            position: relative; z-index: 1; transition: color 0.4s ease;
+        }
+        .tile-label {
+            font-family: var(--font-display);
+            font-size: 1.15rem; color: var(--maroon-deep);
+            line-height: 1.3; font-weight: 500;
+            position: relative; z-index: 1; transition: color 0.4s ease;
+        }
+        .region-row {
+            display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;
+            padding-top: 2rem; border-top: 1px solid var(--line);
+        }
+        .region-label {
+            font-family: var(--font-accent);
+            font-size: 0.85rem; letter-spacing: 0.25em; text-transform: uppercase;
+            color: var(--orange-burnt); font-weight: 600;
+        }
+        .region-pill {
+            font-family: var(--font-body);
+            padding: 0.4rem 1rem; background: var(--maroon-deep);
+            color: var(--cream-light); border-radius: 50px;
+            font-size: 0.95rem; font-style: italic;
+        }
+
+        /* PUBLICATIONS */
+        #publications { background: var(--cream); }
+        .pub-tabs {
+            display: flex; gap: 0.5rem; margin-bottom: 3rem; flex-wrap: wrap;
+            border-bottom: 1px solid var(--line);
+        }
+        .pub-tab {
+            font-family: var(--font-accent);
+            font-size: 1.1rem; font-weight: 600;
+            padding: 0.85rem 1.5rem; color: var(--ink-soft);
+            background: none; border: none; cursor: pointer; position: relative;
+            border-bottom: 3px solid transparent; margin-bottom: -1px;
+            transition: all 0.3s ease; letter-spacing: 0.05em;
+        }
+        .pub-tab:hover { color: var(--maroon-deep); }
+        .pub-tab.active { color: var(--maroon-deep); border-bottom-color: var(--orange-burnt); }
+        .pub-tab .count {
+            font-family: var(--font-body); font-size: 0.85rem;
+            color: var(--orange-burnt); margin-left: 0.4rem; font-weight: 400;
+        }
+        .pub-list { display: none; }
+        .pub-list.active { display: block; animation: fadeInUp 0.5s ease; }
+        .pub-item {
+            display: grid; grid-template-columns: 80px 1fr auto;
+            gap: 2rem; align-items: start;
+            padding: 1.75rem 0; border-bottom: 1px solid var(--line);
+            transition: all 0.3s ease;
+        }
+        .pub-item:hover { padding-left: 1rem; }
+        .pub-item:hover .pub-year { color: var(--orange-burnt); }
+        .pub-year {
+            font-family: var(--font-display);
+            font-size: 1.6rem; font-weight: 700;
+            color: var(--maroon-deep); transition: color 0.3s ease;
+        }
+        .pub-info .pub-name {
+            font-family: var(--font-display);
+            font-size: 1.35rem; color: var(--maroon-deep);
+            line-height: 1.35; font-weight: 600; margin-bottom: 0.4rem;
+        }
+        .pub-info .pub-name a { color: inherit; }
+        .pub-info .pub-name a:hover { color: var(--orange-burnt); }
+        .pub-info .pub-meta {
+            font-family: var(--font-body); font-style: italic;
+            color: var(--ink-soft); font-size: 1rem; line-height: 1.5;
+        }
+        .pub-info .pub-cite {
+            font-family: var(--font-accent);
+            font-size: 0.85rem; color: var(--orange-burnt);
+            letter-spacing: 0.1em; text-transform: uppercase;
+            margin-top: 0.5rem; font-weight: 600;
+        }
+        .pub-link {
+            font-family: var(--font-accent);
+            font-size: 0.9rem; font-weight: 600;
+            letter-spacing: 0.1em; text-transform: uppercase;
+            color: var(--maroon-deep); white-space: nowrap; padding-top: 0.4rem;
+        }
+        .pub-link::after { content: ' →'; transition: transform 0.3s ease; display: inline-block; }
+        .pub-link:hover { color: var(--orange-burnt); }
+        .pub-link:hover::after { transform: translateX(4px); }
+
+        .pub-cta { display: flex; gap: 1rem; margin-top: 3rem; flex-wrap: wrap; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 0.6rem;
+            padding: 0.9rem 1.8rem;
+            background: var(--maroon-deep); color: var(--cream-light);
+            font-family: var(--font-accent);
+            font-size: 1rem; font-weight: 600;
+            letter-spacing: 0.1em; text-transform: uppercase;
+            border-radius: 3px; border: 1px solid var(--maroon-deep);
+            cursor: pointer; transition: all 0.3s ease;
+        }
+        .btn:hover { background: var(--orange-burnt); border-color: var(--orange-burnt); transform: translateY(-2px); }
+        .btn.outline { background: transparent; color: var(--maroon-deep); }
+        .btn.outline:hover { background: var(--maroon-deep); color: var(--cream-light); border-color: var(--maroon-deep); }
+
+        /* TEACHING */
+        #teaching { background: var(--paper); }
+        .courses-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+        .course-card {
+            background: var(--cream-light); padding: 2rem;
+            border-radius: 4px; position: relative; overflow: hidden;
+            border-top: 4px solid var(--orange-burnt);
+            box-shadow: 0 4px 14px var(--shadow-warm);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .course-card:nth-child(even) { border-top-color: var(--maroon-bright); }
+        .course-card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px var(--shadow-deep); }
+        .course-card .cc-code {
+            font-family: var(--font-accent);
+            font-size: 0.85rem; font-weight: 700;
+            letter-spacing: 0.2em; color: var(--orange-burnt); margin-bottom: 0.5rem;
+        }
+        .course-card .cc-title {
+            font-family: var(--font-display);
+            font-size: 1.25rem; color: var(--maroon-deep);
+            font-weight: 600; line-height: 1.3;
+        }
+        .courses-divider {
+            font-family: var(--font-accent);
+            font-size: 0.9rem; letter-spacing: 0.3em; text-transform: uppercase;
+            color: var(--orange-burnt); margin: 3rem 0 1.5rem; font-weight: 600;
+            display: flex; align-items: center; gap: 1rem;
+        }
+        .courses-divider:first-child { margin-top: 0; }
+        .courses-divider::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+
+        /* SEMIOTICS LAB */
+        #semiotics-lab {
+            background: linear-gradient(135deg, var(--maroon-deep) 0%, var(--maroon) 50%, var(--orange-burnt) 100%);
+            color: var(--cream-light); position: relative; overflow: hidden;
+        }
+        #semiotics-lab::before {
+            content: ''; position: absolute;
+            top: -50%; right: -20%;
+            width: 600px; height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(248, 239, 226, 0.1) 0%, transparent 70%);
+        }
+        #semiotics-lab .section-num,
+        #semiotics-lab .section-title em { color: var(--cream-warm); }
+        #semiotics-lab .section-title { color: var(--cream-light); }
+        #semiotics-lab .section-rule { background: rgba(248, 239, 226, 0.3); }
+        .lab-grid {
+            display: grid; grid-template-columns: 1fr 1.5fr;
+            gap: 5rem; align-items: center;
+            position: relative; z-index: 1;
+        }
+        .lab-logo {
+            background: var(--cream-light); padding: 3rem;
+            border-radius: 4px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.25);
+            text-align: center; transform: rotate(-2deg);
+            transition: transform 0.5s ease;
+        }
+        .lab-logo:hover { transform: rotate(0deg) scale(1.02); }
+        .lab-logo-mark { width: 100%; max-width: 320px; margin: 0 auto; }
+        .lab-logo h3 {
+            font-family: var(--font-display);
+            font-size: 2rem; color: var(--maroon-deep);
+            margin-top: 1.5rem; font-weight: 700; letter-spacing: -0.01em;
+        }
+        .lab-logo .tagline {
+            font-family: var(--font-accent);
+            font-size: 0.95rem; color: var(--orange-burnt);
+            letter-spacing: 0.25em; text-transform: uppercase; margin-top: 0.5rem;
+        }
+        .lab-content h3 {
+            font-family: var(--font-display);
+            font-size: 2rem; color: var(--cream-light);
+            margin-bottom: 1.5rem; font-weight: 600;
+        }
+        .lab-content p {
+            font-family: var(--font-body);
+            font-size: 1.15rem; line-height: 1.75;
+            color: var(--cream-warm); margin-bottom: 1.5rem;
+        }
+        .lab-features {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 1.5rem; margin: 2rem 0 2.5rem;
+        }
+        .lab-feat {
+            padding: 1.25rem 1.5rem;
+            background: rgba(248, 239, 226, 0.08);
+            border-left: 3px solid var(--orange-warm);
+            border-radius: 2px; backdrop-filter: blur(8px);
+        }
+        .lab-feat .feat-label {
+            font-family: var(--font-accent);
+            font-size: 0.78rem; letter-spacing: 0.25em; text-transform: uppercase;
+            color: var(--orange-warm); display: block; margin-bottom: 0.4rem; font-weight: 600;
+        }
+        .lab-feat .feat-text {
+            font-family: var(--font-body);
+            font-size: 1rem; color: var(--cream-light); line-height: 1.5;
+        }
+        .lab-cta {
+            display: inline-flex; align-items: center; gap: 0.75rem;
+            padding: 1rem 2rem;
+            background: var(--cream-light); color: var(--maroon-deep);
+            font-family: var(--font-accent);
+            font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+            border-radius: 3px; font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+        .lab-cta:hover { background: var(--orange-warm); color: var(--cream-light); transform: translateY(-2px); }
+        .lab-cta::after { content: '↗'; font-size: 1.2rem; transition: transform 0.3s ease; }
+        .lab-cta:hover::after { transform: translate(2px, -2px); }
+
+        /* AFFILIATIONS */
+        #affiliations { background: var(--paper); }
+        .aff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+        .aff-block { position: relative; }
+        .aff-block h3 {
+            font-family: var(--font-display);
+            font-size: 1.4rem; color: var(--maroon-deep);
+            margin-bottom: 1.5rem; font-weight: 600;
+        }
+        .aff-list { list-style: none; }
+        .aff-list li {
+            padding: 1rem 0; border-bottom: 1px solid var(--line);
+            font-family: var(--font-body);
+            font-size: 1.05rem; color: var(--ink);
+            display: flex; align-items: baseline; gap: 0.75rem;
+        }
+        .aff-list li::before { content: '◆'; color: var(--orange-burnt); font-size: 0.7rem; }
+        .aff-list li em { color: var(--maroon-bright); font-style: italic; font-weight: 500; }
+
+        footer {
+            background: var(--maroon-deep); color: var(--cream-warm);
+            padding: 4rem 2rem 2rem; text-align: center;
+        }
+        footer .foot-name {
+            font-family: var(--font-display);
+            font-size: 2rem; color: var(--cream-light);
+            margin-bottom: 0.5rem; letter-spacing: -0.01em;
+        }
+        footer .foot-meta {
+            font-family: var(--font-body);
+            font-size: 1rem; font-style: italic;
+            margin-bottom: 2rem; opacity: 0.85;
+        }
+        footer .foot-links {
+            display: flex; gap: 1.5rem; justify-content: center;
+            margin-bottom: 2rem; flex-wrap: wrap;
+        }
+        footer .foot-links a {
+            font-family: var(--font-accent);
+            font-size: 0.9rem; letter-spacing: 0.15em; text-transform: uppercase;
+            color: var(--cream-warm);
+            border-bottom: 1px solid transparent; transition: border 0.3s ease;
+        }
+        footer .foot-links a:hover { border-bottom-color: var(--orange-warm); color: var(--orange-warm); }
+        footer .foot-copy {
+            font-family: var(--font-body);
+            font-size: 0.85rem; opacity: 0.6;
+            border-top: 1px solid rgba(248, 239, 226, 0.15);
+            padding-top: 2rem; max-width: 800px; margin: 0 auto;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .hero-inner { grid-template-columns: 1fr; gap: 3rem; }
+            .hero-photo-wrap { max-width: 380px; margin: 0 auto; }
+            .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+            .about-aside { position: relative; top: auto; }
+            .lab-grid { grid-template-columns: 1fr; gap: 3rem; }
+            .aff-grid { grid-template-columns: 1fr; gap: 3rem; }
+        }
+        @media (max-width: 768px) {
+            body { font-size: 17px; }
+            section.block { padding: 5rem 1.5rem; }
+            .hero { padding: 7rem 1.5rem 4rem; }
+            .nav-toggle { display: block; }
+            .nav-links {
+                display: none; position: absolute;
+                top: 100%; left: 0; right: 0;
+                background: var(--paper);
+                flex-direction: column; padding: 1rem;
+                box-shadow: 0 6px 20px var(--shadow-warm);
+                border-bottom: 1px solid var(--line);
+            }
+            .nav-links.open { display: flex; }
+            .hero h1 { font-size: clamp(3rem, 12vw, 4.5rem); }
+            .pub-item { grid-template-columns: 70px 1fr; gap: 1rem; }
+            .pub-link { grid-column: 2; padding-top: 0.5rem; }
+            .lab-features { grid-template-columns: 1fr; }
+            .bio-prose p:first-of-type::first-letter { font-size: 3.5rem; }
+            .hero-scroll-cue { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="topnav" id="topnav">
+    <div class="nav-inner">
+        <a href="#top" class="nav-brand">Asif Agha<span class="dot">.</span></a>
+        <button class="nav-toggle" aria-label="Toggle menu" id="navToggle">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#about">About</a></li>
+            <li><a href="#research">Research</a></li>
+            <li><a href="#publications">Publications</a></li>
+            <li><a href="#teaching">Teaching</a></li>
+            <li><a href="#semiotics-lab">Semiotics Lab</a></li>
+            <li><a href="#affiliations">Affiliations</a></li>
+        </ul>
+    </div>
+</nav>
+
+<header class="hero" id="top">
+    <div class="hero-inner">
+        <div class="hero-text">
+            <div class="hero-eyebrow" data-edit="hero-eyebrow">University of Pennsylvania</div>
+            <h1 data-edit="hero-name">Asif <span class="accent">Agha</span></h1>
+            <p class="hero-title" data-edit="hero-title">Professor of Anthropology, University of Pennsylvania</p>
+            <p class="hero-affiliations" data-edit="hero-affiliations">Graduate Groups in Anthropology, Linguistics, History &amp; Sociology of Science, South Asian Studies, International Studies, and Education.</p>
+            <div class="hero-roles">
+                <a href="https://www.semiotics-lab.org/" target="_blank" rel="noopener" data-edit-link="role-1" data-edit="role-1-text">Director, Penn Semiotics Lab</a>
+                <a href="https://www.cambridge.org/core/journals/signs-and-society" target="_blank" rel="noopener" data-edit-link="role-2" data-edit="role-2-text">Editor-in-Chief, Signs and Society</a>
+            </div>
+        </div>
+        <div class="hero-photo-wrap">
+            <div class="hero-photo-decor"></div>
+            <div class="hero-photo-frame">
+                <img src="prof_agha.jpg" alt="Professor Asif Agha">
+            </div>
+            <div class="hero-photo-tag">Penn Arts &amp; Sciences</div>
+        </div>
+    </div>
+    <div class="hero-scroll-cue">Scroll</div>
+</header>
+
+<section id="about" class="block">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="section-num">01 — About</span>
+            <h2 class="section-title">A Life in <em>Language</em></h2>
+            <span class="section-rule"></span>
+        </div>
+        <div class="about-grid">
+            <aside class="about-aside reveal">
+                <h3>Contact &amp; Office</h3>
+                <div class="info-row">
+                    <span class="info-label">Email</span>
+                    <span class="info-value"><a href="mailto:asifagha@sas.upenn.edu" data-edit-link="contact-email" data-edit="contact-email-text">asifagha@sas.upenn.edu</a></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Phone</span>
+                    <span class="info-value" data-edit="contact-phone">215-898-4110</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Office</span>
+                    <span class="info-value" data-edit="contact-office">University Museum, Room 511</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Department</span>
+                    <span class="info-value" data-edit="contact-dept">Department of Anthropology<br>University of Pennsylvania<br>Philadelphia, PA 19104</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Education</span>
+                    <span class="info-value" data-edit="education">Ph.D., University of Chicago, 1990</span>
+                </div>
+            </aside>
+
+            <div class="bio-prose reveal reveal-delay-1">
+                <p data-edit="bio-1">Dr. Asif Agha is internationally known for his work on language in society. His research focuses on the structure and organization of human language and its communicative uses in human affairs; on the role of communication in giving rise to forms of social organization; and on the communicative organization of institutions of media, law, economy, science, politics, and education.</p>
+                <p data-edit="bio-2">As a research mentor, teacher, and Ph.D. advisor, he has helped many Educational Linguistics students and other GSE students complete their doctoral work, get their work published in major journals, and find jobs at major universities across the United States and Europe.</p>
+                <p data-edit="bio-3">Dr. Agha teaches courses in the Department of Anthropology (his primary appointment); at Penn GSE; and in the Graduate Groups in Anthropology, Linguistics, History and Sociology of Science, South Asian Studies, and International Studies.</p>
+                <blockquote class="pullquote" data-edit="bio-pullquote">His book <em>Language and Social Relations</em> was awarded The Edward Sapir Prize for best book in 2008.</blockquote>
+                <p data-edit="bio-4">He has served as editor-in-chief of the <em>Journal of Linguistic Anthropology</em> and as fellow of the Stanford Center for Advanced Study in the Behavioral Sciences. He is President of the Society for Linguistic Anthropology, Editor-in-Chief of <em>Signs and Society</em>, and Director of the Penn Semiotics Lab.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="research" class="block">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="section-num">02 — Research</span>
+            <h2 class="section-title">Areas of <em>Inquiry</em></h2>
+            <span class="section-rule"></span>
+        </div>
+        <p class="research-intro reveal reveal-delay-1" data-edit="research-intro">
+            The structure and organization of human language and its use in human affairs; the role of communication in giving rise to forms of social organization; and the communicative organization of institutions through which contemporary societies imagine themselves.
+        </p>
+        <div class="research-grid">
+            <div class="research-tile reveal reveal-delay-1"><span class="tile-num">01</span><span class="tile-label">Language &amp; Semiotics</span></div>
+            <div class="research-tile reveal reveal-delay-1"><span class="tile-num">02</span><span class="tile-label">Media &amp; Mediatization</span></div>
+            <div class="research-tile reveal reveal-delay-2"><span class="tile-num">03</span><span class="tile-label">Complex Societies &amp; Social Organization</span></div>
+            <div class="research-tile reveal reveal-delay-2"><span class="tile-num">04</span><span class="tile-label">Anthropology of Education</span></div>
+            <div class="research-tile reveal reveal-delay-3"><span class="tile-num">05</span><span class="tile-label">Globalization &amp; the Economy</span></div>
+            <div class="research-tile reveal reveal-delay-3"><span class="tile-num">06</span><span class="tile-label">Literacy</span></div>
+            <div class="research-tile reveal reveal-delay-1"><span class="tile-num">07</span><span class="tile-label">State Power &amp; Political Transformation</span></div>
+            <div class="research-tile reveal reveal-delay-2"><span class="tile-num">08</span><span class="tile-label">STS &amp; Cultures of Expertise</span></div>
+            <div class="research-tile reveal reveal-delay-2"><span class="tile-num">09</span><span class="tile-label">Music &amp; Cultural Production</span></div>
+            <div class="research-tile reveal reveal-delay-3"><span class="tile-num">10</span><span class="tile-label">Visual Anthropology</span></div>
+            <div class="research-tile reveal reveal-delay-3"><span class="tile-num">11</span><span class="tile-label">Folklore &amp; Ethnohistory</span></div>
+            <div class="research-tile reveal reveal-delay-4"><span class="tile-num">12</span><span class="tile-label">Youth Studies &amp; Technology</span></div>
+        </div>
+        <div class="region-row reveal">
+            <span class="region-label">Regional focus</span>
+            <span class="region-pill">East &amp; Southeast Asia</span>
+            <span class="region-pill">South Asia</span>
+        </div>
+    </div>
+</section>
+
+<section id="publications" class="block">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="section-num">03 — Publications</span>
+            <h2 class="section-title">Selected <em>Works</em></h2>
+            <span class="section-rule"></span>
+        </div>
+        <div class="pub-tabs reveal reveal-delay-1">
+            <button class="pub-tab active" data-tab="books">Books &amp; Edited Volumes <span class="count" id="count-books"></span></button>
+            <button class="pub-tab" data-tab="articles">Articles <span class="count" id="count-articles"></span></button>
+            <button class="pub-tab" data-tab="media">Media Activities <span class="count" id="count-media"></span></button>
+        </div>
+        <div class="pub-list active" id="list-books"></div>
+        <div class="pub-list" id="list-articles"></div>
+        <div class="pub-list" id="list-media"></div>
+        <div class="pub-cta reveal">
+            <a href="https://scholar.google.com/citations?user=q_Tt_BkAAAAJ&hl=en" target="_blank" rel="noopener" class="btn">Google Scholar</a>
+            <a href="https://www.cambridge.org/core/journals/signs-and-society" target="_blank" rel="noopener" class="btn outline">Signs &amp; Society</a>
+        </div>
+    </div>
+</section>
+
+<section id="teaching" class="block">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="section-num">04 — Teaching</span>
+            <h2 class="section-title">Courses &amp; <em>Mentorship</em></h2>
+            <span class="section-rule"></span>
+        </div>
+        <div class="courses-divider reveal">Currently Teaching</div>
+        <div class="courses-grid" id="current-courses"></div>
+        <div class="courses-divider reveal">Previously Taught</div>
+        <div class="courses-grid" id="previous-courses"></div>
+    </div>
+</section>
+
+<section id="semiotics-lab" class="block">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="section-num" style="color: var(--cream-warm);">05 — Lab</span>
+            <h2 class="section-title">The Penn <em>Semiotics Lab</em></h2>
+            <span class="section-rule"></span>
+        </div>
+        <div class="lab-grid">
+            <div class="lab-logo reveal">
+                <svg class="lab-logo-mark" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="Penn Semiotics Lab mark">
+                    <defs>
+                        <linearGradient id="labGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#5a1421"/>
+                            <stop offset="100%" stop-color="#c65d3c"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="100" cy="100" r="92" fill="none" stroke="url(#labGrad)" stroke-width="3"/>
+                    <circle cx="100" cy="100" r="74" fill="none" stroke="#c65d3c" stroke-width="1" opacity="0.5"/>
+                    <circle cx="100" cy="100" r="56" fill="none" stroke="#7a1a2e" stroke-width="1" opacity="0.4"/>
+                    <polygon points="100,40 158,140 42,140" fill="none" stroke="url(#labGrad)" stroke-width="2.5"/>
+                    <circle cx="100" cy="40" r="9" fill="#5a1421"/>
+                    <circle cx="158" cy="140" r="9" fill="#c65d3c"/>
+                    <circle cx="42" cy="140" r="9" fill="#7a1a2e"/>
+                    <text x="100" y="180" text-anchor="middle" font-family="Playfair Display, serif" font-size="14" font-weight="700" fill="#5a1421" letter-spacing="3">PSL</text>
+                </svg>
+                <h3>Penn Semiotics Lab</h3>
+                <div class="tagline">Language · Sign · Society</div>
+            </div>
+            <div class="lab-content reveal reveal-delay-1">
+                <h3 data-edit="lab-headline">A research collective at the University of Pennsylvania.</h3>
+                <p data-edit="lab-p1">The Penn Semiotics Lab, directed by Professor Agha, is an interdisciplinary research collective dedicated to the study of signs, communication, and meaning-making in social life. It brings together graduate students, faculty, and visiting scholars from anthropology, linguistics, education, and adjacent fields.</p>
+                <p data-edit="lab-p2">Through colloquia, working groups, and collaborative projects, the lab explores how language, image, gesture, and other semiotic forms organize the social world — from face-to-face encounters to mass-mediated publics.</p>
+                <div class="lab-features">
+                    <div class="lab-feat">
+                        <span class="feat-label">Approach</span>
+                        <span class="feat-text" data-edit="lab-feat-1">Cross-disciplinary semiotic inquiry rooted in linguistic anthropology.</span>
+                    </div>
+                    <div class="lab-feat">
+                        <span class="feat-label">Focus</span>
+                        <span class="feat-text" data-edit="lab-feat-2">Language, mediatization, and forms of social organization.</span>
+                    </div>
+                    <div class="lab-feat">
+                        <span class="feat-label">Community</span>
+                        <span class="feat-text" data-edit="lab-feat-3">Graduate students, faculty, and visiting scholars at Penn.</span>
+                    </div>
+                    <div class="lab-feat">
+                        <span class="feat-label">Output</span>
+                        <span class="feat-text" data-edit="lab-feat-4">Workshops, conferences, and the journal Signs and Society.</span>
+                    </div>
+                </div>
+                <a href="https://www.semiotics-lab.org/" target="_blank" rel="noopener" class="lab-cta">Visit the Lab Website</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="affiliations" class="block">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="section-num">06 — Service</span>
+            <h2 class="section-title">Editorial &amp; <em>Affiliations</em></h2>
+            <span class="section-rule"></span>
+        </div>
+        <div class="aff-grid">
+            <div class="aff-block reveal">
+                <h3>Editorial &amp; Leadership Roles</h3>
+                <ul class="aff-list" id="leadership-list"></ul>
+            </div>
+            <div class="aff-block reveal reveal-delay-1">
+                <h3>Academic Affiliations</h3>
+                <ul class="aff-list" id="affiliations-list"></ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="foot-name">Asif Agha</div>
+    <div class="foot-meta">Professor of Anthropology · University of Pennsylvania</div>
+    <div class="foot-links">
+        <a href="mailto:asifagha@sas.upenn.edu">Email</a>
+        <a href="https://www.semiotics-lab.org/" target="_blank" rel="noopener">Semiotics Lab</a>
+        <a href="https://www.cambridge.org/core/journals/signs-and-society" target="_blank" rel="noopener">Signs &amp; Society</a>
+        <a href="https://anthropology.sas.upenn.edu/" target="_blank" rel="noopener">Penn Anthropology</a>
+    </div>
+    <div class="foot-copy">
+        © <span id="year"></span> Asif Agha. Department of Anthropology, University of Pennsylvania, University Museum, Room 511, Philadelphia, PA 19104.
+    </div>
+</footer>
+
+<script>
+/* DEFAULT CONTENT — admin page can override via localStorage */
+const DEFAULTS = {
+    publications: {
+        books: [
+            { year: '2015', title: 'Registers of Communication', meta: 'Agha &amp; Frog (eds.) · Studia Fennica Linguistica 18 · Helsinki: Finnish Literature Society', cite: 'Edited volume', url: 'https://www.amazon.com/Registers-Communication-Asif-Agha/dp/9518580170' },
+            { year: '2011', title: 'Mediatized Communication in Complex Societies', meta: 'Special issue of Language &amp; Communication, vol. 31, no. 3 · Guest Editor', cite: 'Edited special issue', url: 'https://www.sciencedirect.com/journal/language-and-communication/vol/31/issue/3' },
+            { year: '2007', title: 'Language and Social Relations', meta: 'Cambridge University Press · Studies in the Social and Cultural Foundations of Language', cite: 'Edward Sapir Prize, 2008', url: 'https://www.amazon.com/Language-Relations-Studies-Cultural-Foundations/dp/0521576857' },
+            { year: '2005', title: 'Discourse Across Speech Events: Intertextuality and Interdiscursivity in Social Life', meta: 'Special issue, Journal of Linguistic Anthropology, 15(1) · with Stanton Wortham, Guest Editors', cite: 'Edited special issue', url: 'https://anthrosource.onlinelibrary.wiley.com/toc/15481395/15/1' },
+            { year: '1993', title: 'Structural Form and Utterance Context in Lhasa Tibetan', meta: 'Grammar and Indexicality in a Non-Configurational Language · Monographs in Linguistics and Philosophy of Language · New York: Peter Lang', cite: 'Monograph', url: 'https://www.peterlang.com/view/title/55591' }
+        ],
+        articles: [
+            { year: '2024', title: 'Enregisterment', meta: 'In Oxford Research Encyclopedia of Linguistics, Mark Aronoff (ed.) · Oxford University Press', cite: '2024a', url: 'https://web.sas.upenn.edu/asifagha/files/2025/03/Agha2024aEnregisterment-.pdf' },
+            { year: '2024', title: 'Questions and Answers', meta: 'Current Anthropology, 65(5): 776–777', cite: '2024b', url: 'https://web.sas.upenn.edu/asifagha/files/2025/03/Agha2024bQuestionsAnswers-.pdf' },
+            { year: '2023', title: 'Norm and Trope in Social Indexicality', meta: 'Chinese Semiotics Studies, 19(4): 569–593', cite: '', url: 'https://web.sas.upenn.edu/asifagha/files/2025/03/Agha2023_NormTrope-.pdf' },
+            { year: '2020', title: 'Place Branding in its Place', meta: 'In Research Companion to Language and Country Branding, pp. 332–347 · I. Theodoropoulou &amp; J. Tovar (eds.) · Routledge', cite: '', url: 'https://web.sas.upenn.edu/asifagha/files/2025/03/Agha2020PlaceBranding.pdf' },
+            { year: '2017', title: 'Money Talk and Conduct from Cowries to Bitcoin', meta: 'Signs and Society, 5(2): 293–355', cite: '', url: 'https://web.sas.upenn.edu/asifagha/files/2018/08/1Agha2017Money-1ridnhk.pdf' },
+            { year: '2015', title: 'Tropes of Branding in Forms of Life', meta: 'Signs and Society, 3(S1): 174–194', cite: '2015a', url: 'https://web.sas.upenn.edu/asifagha/files/2018/08/2Agha2015aBranding-2b2eccy.pdf' },
+            { year: '2015', title: 'Chronotopic Formulations and Kinship Behaviors in Social History', meta: 'Anthropological Quarterly, 88(2): 549–564', cite: '2015b', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/3Agha2015bKinshpChr-18cyn2s.pdf' },
+            { year: '2015', title: 'Growing Up Bilingual in Copenhagen', meta: 'In Everyday Languaging, pp. 243–253 · L. Madsen, M.S. Karrebaek &amp; J. Moller (eds.) · Mouton de Gruyter', cite: '2015c', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/4Agha2015cBilingual-1malz5m.pdf' },
+            { year: '2015', title: 'An Introduction to Registers of Communication', meta: 'with Frog · In Registers of Communication, pp. 13–23 · Studia Fennica Linguistica 18', cite: '2015d', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/5Agha2015eRegCommunication-1vhs77n.pdf' },
+            { year: '2015', title: 'Enregisterment and Communication in Social History', meta: 'In Registers of Communication, pp. 27–53 · Studia Fennica Linguistica 18', cite: '2015e', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/6Agha2015fEnregistermentCommunicationSocialHistory-19b8os7.pdf' },
+            { year: '2015', title: 'Tropes of Slang', meta: 'Signs and Society, 3(2): 306–330', cite: '2015f', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/7Agha2015dSlang-w4uf1y.pdf' },
+            { year: '2012', title: 'Mediatized Projects at State Peripheries', meta: 'Language and Communication, 32(2): 98–101', cite: '', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/8Agha2012MdzProjects-1c92bkb.pdf' },
+            { year: '2011', title: 'Commodity Registers', meta: 'Journal of Linguistic Anthropology, 21(1): 22–53', cite: '2011a', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/9Agha2011aCommodityRegisters-103ha6o.pdf' },
+            { year: '2011', title: 'Meet Mediatization', meta: 'Language and Communication, 31(3): 163–170', cite: '2011b', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/10Agha2011bMediatization-24r3048.pdf' },
+            { year: '2011', title: 'Small and Large Scale Forms of Personhood', meta: 'Language and Communication, 31(3): 171–180', cite: '2011c', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/11Agha2011cScales-1g3s1pl.pdf' },
+            { year: '2010', title: 'Recycling Mediatized Personae across Participation Frameworks', meta: 'Pragmatics and Society, 1(2): 311–319', cite: '', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/12Agha2010MdzPers-293pa59.pdf' },
+            { year: '2009', title: 'Honorific Language', meta: 'In Pragmatics Encyclopedia, 1st ed., pp. 224–227 · Louise Cummings (ed.) · Routledge', cite: '2009a', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/13Agha2009bHonLang-15ky65p.pdf' },
+            { year: '2009', title: 'What Do Bilinguals Do? A Commentary', meta: 'In Beyond Yellow English, pp. 253–260 · A. Reyes &amp; A. Lo (eds.) · Oxford University Press', cite: '2009c', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/14Agha2009cBilinguals-2j2fpdq.pdf' },
+            { year: '2007', title: 'The Object Called "Language" and the Subject of Linguistics', meta: 'Journal of English Linguistics, 35(3): 217–235', cite: '2007a', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/15Agha2007aLangLinguistics-26qjanf.pdf' },
+            { year: '2007', title: 'Recombinant Selves in Mass Mediated Space-Time', meta: 'Language and Communication, 27: 320–335', cite: '2007b', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/17Agha2005aSemiosisEncounters-1xyypq6.pdf' },
+            { year: '2005', title: 'Introduction: Semiosis Across Encounters', meta: 'Journal of Linguistic Anthropology, 15(1): 1–5', cite: '2005a', url: '' },
+            { year: '2005', title: 'Voice, Footing, Enregisterment', meta: 'Journal of Linguistic Anthropology, 15(1): 38–59', cite: '2005b', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/18Agha2005bVoice-23yvj0v.pdf' },
+            { year: '2004', title: 'Registers of Language', meta: 'In A Companion to Linguistic Anthropology, pp. 23–45 · A. Duranti (ed.) · Blackwell', cite: '', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/19Agha2004RegistersOfLang-13dji2r.pdf' },
+            { year: '2003', title: 'The Social Life of Cultural Value', meta: 'Language and Communication, 23(3/4): 231–273', cite: '2003a', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/20Agha2003aSocial-Life-2hx9sdy.pdf' },
+            { year: '2003', title: 'Tibetan Book of the Dead', meta: 'In Encyclopedia of Death and Dying, pp. 896–898 · R. Kastenbaum (ed.) · Macmillan', cite: '2003b', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/21Agha2003bTibetan-Book-1v7qwc7.pdf' },
+            { year: '2002', title: 'Honorific Registers', meta: 'In Culture, Interaction and Language, pp. 21–63 · K. Kataoka &amp; S. Ide (eds.) · Tokyo: Hituzisyobo', cite: '', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/22Agha2002Honorific-Registers-13mzkti.pdf' },
+            { year: '1999', title: 'Register', meta: 'Journal of Linguistic Anthropology, 9(1–2): 216–219', cite: '', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/23Agha1999aRegister-2d98d0u.pdf' },
+            { year: '1998', title: 'Stereotypes and Registers of Honorific Language', meta: 'Language in Society, 27(2): 151–194', cite: '1998a', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/24Agha1998aStereotypes-Registers-1ra0cc3.pdf' },
+            { year: '1998', title: 'Form and Function in Urdu-Hindi Verb Inflection', meta: 'Yearbook of South Asian Languages and Linguistics, 1: 105–133', cite: '1998b', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/25Agha1998bForm-Function-copy-18q9av8.pdf' },
+            { year: '1997', title: '‘Concept’ and ‘Communication’ in Evolutionary Terms', meta: 'Semiotica, 116(2/4): 189–215', cite: '1997a', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/26Agha1997aConceptComm-1awwed8.pdf' },
+            { year: '1997', title: 'Tropic Aggression in the Clinton-Dole Presidential Debate', meta: 'Pragmatics, 7(4): 461–497', cite: '1997b', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/27Agha1997bTropic-Aggression-286v804.pdf' },
+            { year: '1996', title: 'Schema and Superposition in Spatial Deixis', meta: 'Anthropological Linguistics, 38(4): 643–682', cite: '1996a', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/28Agha1996aSpatialDeixis-usuvp4.pdf' },
+            { year: '1996', title: 'Rhetoric', meta: 'In Encyclopedia of Cultural Anthropology, 3: 1115–1119 · D. Levinson &amp; M. Ember (eds.) · Henry Holt', cite: '1996b', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/29Agha1996bRhetoric-1evrywr.pdf' },
+            { year: '1995', title: 'Process and Personality', meta: 'Semiotica, 107(1/2): 125–146', cite: '', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/30Agha1995aProcessPersonality-y999mn.pdf' },
+            { year: '1994', title: 'Honorification', meta: 'Annual Review of Anthropology, 23: 277–302', cite: '1994a', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/31Agha1994bHonorification-1n5dw6t.pdf' },
+            { year: '1994', title: 'The Semantics and Pragmatics of Verb Classifiers in Urdu-Hindi', meta: 'Proceedings of the Berkeley Linguistics Society, 20: 14–27', cite: '1994b', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/32Agha1994aVerbClassifiers-2987ql8.pdf' },
+            { year: '1993', title: 'Grammatical and Indexical Convention in Honorific Discourse', meta: 'Journal of Linguistic Anthropology, 3(2): 131–163', cite: '', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/33Agha1993bGrammatical-and-Indexical-Convention-2k88h14.pdf' }
+        ],
+        media: [
+            { year: '2005', title: 'Interview, All Things Considered with Robert Siegel', meta: 'National Public Radio · May 3, 2005', cite: '', url: 'http://www.npr.org/templates/story/story.php?storyId=4633769' },
+            { year: '2004', title: 'Panelist, "The Rhetoric of the Presidential Debates"', meta: 'Odyssey · WBEZ Chicago Public Radio · hosted by Gretchen Helfrich · October 20, 2004', cite: '', url: 'http://www.chicagopublicradio.org/audio_library/od_raoct04.asp#20' },
+            { year: '2002', title: 'Panelist, "Language &amp; Political Identity"', meta: 'Odyssey · WBEZ Chicago Public Radio · hosted by Gretchen Helfrich · September 12, 2002', cite: '', url: 'http://www.chicagopublicradio.org/audio_library/od_rasep02.asp#020912' }
+        ]
+    },
+    currentCourses: [
+        { code: 'ANTH 6030', title: 'Language in Culture and Society' },
+        { code: 'ANTH 6280', title: 'Language in Culture and Society: Special Topics' },
+        { code: 'ANTH 6310', title: 'Grammatical Categories' },
+        { code: 'ANTH 6580', title: 'Discourse-Centered Research Seminar' },
+        { code: 'ANTH 7030', title: 'Readings &amp; Research in Linguistic Anthropology' }
+    ],
+    previousCourses: [
+        { code: 'ANTH 618', title: 'Mediatized Culture in Contemporary Society' }
+    ],
+    leadership: [
+        'President, <em>Society for Linguistic Anthropology</em>',
+        'Editor-in-Chief, <em>Signs and Society</em>',
+        'Director, <em>Penn Semiotics Lab</em>',
+        'Former Editor-in-Chief, <em>Journal of Linguistic Anthropology</em>',
+        'Former Fellow, <em>Stanford Center for Advanced Study in the Behavioral Sciences</em>'
+    ],
+    affiliations: [
+        'Graduate Group in <em>Linguistics</em>',
+        'Graduate Group in <em>History &amp; Sociology of Science</em>',
+        'Graduate Group in <em>Folklore</em>',
+        'Graduate Group in <em>South Asian Studies</em>',
+        'Graduate Group in <em>International Studies</em>',
+        '<em>Graduate School of Education</em>',
+        'Affiliated Faculty, <em>Asian American Studies</em>',
+        'Associate Member, <em>Center for East Asian Studies</em>'
+    ]
+};
+
+const STORAGE_KEY = 'aghaSiteContent_v1';
+
+/* Cascade order (highest priority last):
+   1. DEFAULTS (baked into this file)
+   2. content.json — published file in the repo (visible to all)
+   3. localStorage — per-browser preview from admin (only this device)
+*/
+async function fetchPublished() {
+    try {
+        const res = await fetch('content.json', { cache: 'no-store' });
+        if (!res.ok) return null;
+        return await res.json();
+    } catch (e) {
+        return null;
+    }
+}
+
+function loadLocalContent() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'); } catch (e) { return null; }
+}
+function loadLocalText() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY + '_text') || '{}'); } catch (e) { return {}; }
+}
+function loadLocalLinks() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY + '_links') || '{}'); } catch (e) { return {}; }
+}
+
+function deepClone(o) { return JSON.parse(JSON.stringify(o)); }
+
+async function buildContent() {
+    let data = deepClone(DEFAULTS);
+    let text = {};
+    let links = {};
+
+    const published = await fetchPublished();
+    if (published) {
+        if (published.content) data = Object.assign(data, published.content);
+        if (published.text) text = Object.assign(text, published.text);
+        if (published.links) links = Object.assign(links, published.links);
+    }
+
+    const localData = loadLocalContent();
+    if (localData) data = Object.assign(data, localData);
+    text = Object.assign(text, loadLocalText());
+    links = Object.assign(links, loadLocalLinks());
+
+    return { data, text, links };
+}
+
+function renderPublications(data) {
+    ['books', 'articles', 'media'].forEach(g => {
+        const list = document.getElementById('list-' + g);
+        const counter = document.getElementById('count-' + g);
+        const items = data.publications[g] || [];
+        counter.textContent = '(' + items.length + ')';
+        list.innerHTML = items.map(p => `
+            <div class="pub-item">
+                <div class="pub-year">${p.year}</div>
+                <div class="pub-info">
+                    <div class="pub-name">${p.url ? `<a href="${p.url}" target="_blank" rel="noopener">${p.title}</a>` : p.title}</div>
+                    <div class="pub-meta">${p.meta || ''}</div>
+                    ${p.cite ? `<div class="pub-cite">${p.cite}</div>` : ''}
+                </div>
+                ${p.url ? `<a href="${p.url}" target="_blank" rel="noopener" class="pub-link">Read</a>` : ''}
+            </div>
+        `).join('');
+    });
+}
+
+function renderCourses(data) {
+    document.getElementById('current-courses').innerHTML = data.currentCourses.map(c => `
+        <div class="course-card">
+            <div class="cc-code">${c.code}</div>
+            <div class="cc-title">${c.title}</div>
+        </div>
+    `).join('');
+    document.getElementById('previous-courses').innerHTML = data.previousCourses.map(c => `
+        <div class="course-card">
+            <div class="cc-code">${c.code}</div>
+            <div class="cc-title">${c.title}</div>
+        </div>
+    `).join('');
+}
+
+function renderAffiliations(data) {
+    document.getElementById('leadership-list').innerHTML = data.leadership.map(x => `<li>${x}</li>`).join('');
+    document.getElementById('affiliations-list').innerHTML = data.affiliations.map(x => `<li>${x}</li>`).join('');
+}
+
+function applyTextOverrides(overrides) {
+    document.querySelectorAll('[data-edit]').forEach(el => {
+        const key = el.getAttribute('data-edit');
+        if (overrides[key] !== undefined && overrides[key] !== '') el.innerHTML = overrides[key];
+    });
+}
+
+function applyLinkOverrides(overrides) {
+    document.querySelectorAll('[data-edit-link]').forEach(el => {
+        const key = el.getAttribute('data-edit-link');
+        if (overrides[key]) el.setAttribute('href', overrides[key]);
+    });
+}
+
+function setupTabs() {
+    document.querySelectorAll('.pub-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            const target = tab.getAttribute('data-tab');
+            document.querySelectorAll('.pub-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            document.querySelectorAll('.pub-list').forEach(l => l.classList.remove('active'));
+            document.getElementById('list-' + target).classList.add('active');
+        });
+    });
+}
+
+function setupNav() {
+    const nav = document.getElementById('topnav');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 30) nav.classList.add('scrolled');
+        else nav.classList.remove('scrolled');
+    });
+    const toggle = document.getElementById('navToggle');
+    const links = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => links.classList.toggle('open'));
+    links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+}
+
+function setupReveal() {
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+    document.getElementById('year').textContent = new Date().getFullYear();
+    setupTabs();
+    setupNav();
+    setupReveal();
+    const { data, text, links } = await buildContent();
+    renderPublications(data);
+    renderCourses(data);
+    renderAffiliations(data);
+    applyTextOverrides(text);
+    applyLinkOverrides(links);
+});
+</script>
+
+</body>
+</html>

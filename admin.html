@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex,nofollow">
+    <title>Admin · Asif Agha</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=EB+Garamond:wght@400;500;600&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --maroon-deep: #5a1421;
+            --maroon: #7a1a2e;
+            --orange-burnt: #c65d3c;
+            --orange-warm: #d97742;
+            --cream: #f8efe2;
+            --cream-light: #fdf8ee;
+            --paper: #fcf7ec;
+            --ink: #2a1a1a;
+            --ink-soft: #4a3434;
+            --line: #d8c4a8;
+            --green: #2d6a4f;
+            --green-soft: #95d5b2;
+            --red: #b3261e;
+            --font-display: 'Playfair Display', 'Times New Roman', serif;
+            --font-body: 'EB Garamond', 'Times New Roman', Georgia, serif;
+            --font-accent: 'Cormorant Garamond', 'Times New Roman', serif;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: var(--font-body);
+            font-size: 17px; color: var(--ink);
+            background: var(--paper); min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+        a { color: var(--maroon); text-decoration: none; }
+        a:hover { color: var(--orange-burnt); }
+
+        /* LOGIN GATE */
+        .gate {
+            min-height: 100vh; display: flex;
+            align-items: center; justify-content: center;
+            padding: 2rem;
+            background: radial-gradient(ellipse at top, rgba(122,26,46,0.1) 0%, var(--paper) 60%);
+        }
+        .gate-card {
+            background: var(--cream-light);
+            padding: 3.5rem 3rem;
+            border-radius: 6px;
+            box-shadow: 0 30px 60px rgba(42,26,26,0.15);
+            border-top: 4px solid var(--orange-burnt);
+            max-width: 440px; width: 100%;
+            text-align: center;
+        }
+        .gate-card .lock-icon {
+            width: 60px; height: 60px;
+            margin: 0 auto 1.5rem;
+            background: var(--maroon-deep);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--cream-light);
+            font-size: 1.6rem;
+        }
+        .gate-card h1 {
+            font-family: var(--font-display);
+            font-size: 2rem; color: var(--maroon-deep);
+            margin-bottom: 0.5rem; font-weight: 700;
+        }
+        .gate-card .sub {
+            font-family: var(--font-accent);
+            color: var(--ink-soft); font-style: italic;
+            margin-bottom: 2rem; font-size: 1.05rem;
+        }
+        .gate-card input {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            font-family: var(--font-body);
+            font-size: 1.1rem;
+            border: 1px solid var(--line);
+            border-radius: 3px;
+            background: white;
+            color: var(--ink);
+            margin-bottom: 1rem;
+            outline: none;
+            transition: border 0.3s ease;
+            text-align: center;
+            letter-spacing: 0.2em;
+        }
+        .gate-card input:focus { border-color: var(--orange-burnt); }
+        .gate-card button {
+            width: 100%;
+            padding: 0.9rem;
+            font-family: var(--font-accent);
+            font-size: 1rem; font-weight: 700;
+            letter-spacing: 0.15em; text-transform: uppercase;
+            background: var(--maroon-deep); color: var(--cream-light);
+            border: none; border-radius: 3px;
+            cursor: pointer; transition: background 0.3s ease;
+        }
+        .gate-card button:hover { background: var(--orange-burnt); }
+        .gate-card .err {
+            color: var(--red); font-size: 0.95rem;
+            margin-top: 0.75rem; min-height: 1.4rem;
+        }
+        .gate-card .help {
+            font-family: var(--font-body);
+            font-size: 0.85rem; color: var(--ink-soft);
+            margin-top: 1.5rem; font-style: italic;
+        }
+
+        /* APP */
+        .app { display: none; }
+        .app.visible { display: block; }
+        header.admin-header {
+            background: var(--maroon-deep);
+            color: var(--cream-light);
+            padding: 1.5rem 2rem;
+            display: flex; align-items: center; justify-content: space-between;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            flex-wrap: wrap; gap: 1rem;
+        }
+        .admin-brand {
+            font-family: var(--font-display);
+            font-size: 1.4rem; font-weight: 700;
+            letter-spacing: 0.05em;
+        }
+        .admin-brand .pill {
+            font-family: var(--font-accent);
+            font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase;
+            background: var(--orange-burnt); color: var(--cream-light);
+            padding: 0.2rem 0.6rem; border-radius: 50px;
+            margin-left: 0.5rem; vertical-align: middle;
+            font-weight: 600;
+        }
+        .admin-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+        .admin-actions a, .admin-actions button {
+            font-family: var(--font-accent);
+            font-size: 0.9rem; font-weight: 600;
+            letter-spacing: 0.1em; text-transform: uppercase;
+            padding: 0.5rem 1.1rem;
+            border-radius: 3px;
+            cursor: pointer; border: 1px solid var(--cream-light);
+            background: transparent; color: var(--cream-light);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        .admin-actions a:hover, .admin-actions button:hover {
+            background: var(--cream-light); color: var(--maroon-deep);
+        }
+        .admin-actions .danger { border-color: rgba(255,200,200,0.5); }
+        .admin-actions .danger:hover { background: var(--red); color: white; border-color: var(--red); }
+
+        .tabs {
+            display: flex; gap: 0;
+            background: var(--cream);
+            border-bottom: 1px solid var(--line);
+            padding: 0 2rem;
+            overflow-x: auto;
+        }
+        .tab-btn {
+            font-family: var(--font-accent);
+            font-size: 1rem; font-weight: 600;
+            padding: 1rem 1.4rem;
+            background: none; border: none;
+            color: var(--ink-soft); cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        .tab-btn:hover { color: var(--maroon-deep); }
+        .tab-btn.active {
+            color: var(--maroon-deep);
+            border-bottom-color: var(--orange-burnt);
+        }
+        .panel { display: none; padding: 2.5rem 2rem; max-width: 1100px; margin: 0 auto; }
+        .panel.active { display: block; }
+
+        .panel h2 {
+            font-family: var(--font-display);
+            color: var(--maroon-deep);
+            font-size: 1.8rem; margin-bottom: 0.4rem;
+        }
+        .panel .panel-help {
+            font-family: var(--font-accent);
+            color: var(--ink-soft); font-style: italic;
+            margin-bottom: 2rem;
+            font-size: 1rem;
+        }
+        .field {
+            margin-bottom: 1.5rem;
+            background: var(--cream-light);
+            padding: 1.25rem 1.5rem;
+            border-radius: 4px;
+            border: 1px solid var(--line);
+        }
+        .field label {
+            font-family: var(--font-accent);
+            font-size: 0.8rem; letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--orange-burnt); font-weight: 700;
+            display: block; margin-bottom: 0.5rem;
+        }
+        .field input, .field textarea {
+            width: 100%;
+            font-family: var(--font-body);
+            font-size: 1rem; line-height: 1.5;
+            padding: 0.7rem 0.9rem;
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 3px;
+            color: var(--ink); outline: none;
+            transition: border 0.3s ease;
+        }
+        .field input:focus, .field textarea:focus { border-color: var(--orange-burnt); }
+        .field textarea { resize: vertical; min-height: 90px; }
+        .field-hint {
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            color: var(--ink-soft); font-style: italic;
+            margin-top: 0.4rem;
+        }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+
+        .pub-card, .course-card-edit, .list-card-edit {
+            background: var(--cream-light);
+            padding: 1.5rem;
+            border-radius: 4px;
+            border: 1px solid var(--line);
+            margin-bottom: 1rem;
+            position: relative;
+        }
+        .pub-card .row {
+            display: grid; grid-template-columns: 100px 1fr;
+            gap: 0.75rem; margin-bottom: 0.75rem;
+            align-items: start;
+        }
+        .pub-card .row label {
+            font-family: var(--font-accent);
+            font-size: 0.78rem; font-weight: 700;
+            letter-spacing: 0.15em; text-transform: uppercase;
+            color: var(--maroon); padding-top: 0.6rem;
+        }
+        .pub-card input, .pub-card textarea, .course-card-edit input, .list-card-edit input {
+            width: 100%;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            padding: 0.55rem 0.75rem;
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 3px;
+            outline: none;
+        }
+        .pub-card input:focus, .pub-card textarea:focus, .course-card-edit input:focus, .list-card-edit input:focus { border-color: var(--orange-burnt); }
+        .remove-btn {
+            position: absolute; top: 0.5rem; right: 0.5rem;
+            background: transparent; border: 1px solid var(--red);
+            color: var(--red);
+            font-family: var(--font-accent);
+            font-size: 0.75rem; font-weight: 700;
+            padding: 0.3rem 0.7rem;
+            border-radius: 50px; cursor: pointer;
+            letter-spacing: 0.1em; text-transform: uppercase;
+            transition: all 0.2s ease;
+        }
+        .remove-btn:hover { background: var(--red); color: white; }
+        .add-btn {
+            font-family: var(--font-accent);
+            font-size: 0.9rem; font-weight: 700;
+            letter-spacing: 0.15em; text-transform: uppercase;
+            padding: 0.7rem 1.4rem;
+            background: var(--maroon-deep); color: var(--cream-light);
+            border: none; border-radius: 3px; cursor: pointer;
+            transition: background 0.3s ease;
+            margin-top: 0.5rem;
+        }
+        .add-btn:hover { background: var(--orange-burnt); }
+        .add-btn.outline {
+            background: transparent; color: var(--maroon-deep);
+            border: 1px solid var(--maroon-deep);
+        }
+        .add-btn.outline:hover { background: var(--maroon-deep); color: var(--cream-light); }
+
+        .pub-section { margin-bottom: 2.5rem; }
+        .pub-section h3 {
+            font-family: var(--font-display);
+            color: var(--maroon-deep);
+            font-size: 1.3rem; margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .save-bar {
+            position: sticky; bottom: 0;
+            background: var(--maroon-deep);
+            color: var(--cream-light);
+            padding: 1rem 2rem;
+            display: flex; align-items: center; justify-content: space-between;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+            z-index: 50;
+            flex-wrap: wrap; gap: 1rem;
+        }
+        .save-bar .save-msg {
+            font-family: var(--font-accent);
+            font-style: italic; font-size: 0.95rem;
+            opacity: 0.9;
+        }
+        .save-bar button {
+            font-family: var(--font-accent);
+            font-size: 1rem; font-weight: 700;
+            letter-spacing: 0.15em; text-transform: uppercase;
+            padding: 0.75rem 2rem;
+            background: var(--orange-burnt); color: var(--cream-light);
+            border: none; border-radius: 3px;
+            cursor: pointer; transition: background 0.3s ease;
+        }
+        .save-bar button:hover { background: var(--orange-warm); }
+
+        .toast {
+            position: fixed; bottom: 5rem; left: 50%;
+            transform: translateX(-50%);
+            background: var(--green);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-family: var(--font-accent);
+            font-weight: 600; letter-spacing: 0.1em;
+            text-transform: uppercase; font-size: 0.9rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            opacity: 0; pointer-events: none;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+            z-index: 200;
+        }
+        .toast.show {
+            opacity: 1; transform: translateX(-50%) translateY(-10px);
+        }
+        .toast.error { background: var(--red); }
+
+        .info-banner {
+            background: var(--cream);
+            border-left: 4px solid var(--orange-burnt);
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 2rem;
+            border-radius: 3px;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--ink-soft);
+        }
+        .info-banner strong { color: var(--maroon-deep); }
+    </style>
+</head>
+<body>
+
+<!-- LOGIN GATE -->
+<div class="gate" id="gate">
+    <div class="gate-card">
+        <div class="lock-icon">🔒</div>
+        <h1>Admin Access</h1>
+        <div class="sub">Restricted area · Site editor</div>
+        <input type="password" id="pwd" placeholder="ENTER PASSWORD" autocomplete="off" autofocus>
+        <button onclick="tryLogin()">Sign In</button>
+        <div class="err" id="err"></div>
+        <div class="help">This area lets you edit the site content. Press <kbd>Enter</kbd> to submit.</div>
+    </div>
+</div>
+
+<!-- ADMIN APP -->
+<div class="app" id="app">
+    <header class="admin-header">
+        <div class="admin-brand">Asif Agha · Site Editor <span class="pill">Admin</span></div>
+        <div class="admin-actions">
+            <a href="index.html" target="_blank">View Site ↗</a>
+            <button onclick="publishLive()" style="background:var(--orange-burnt);border-color:var(--orange-burnt);color:var(--cream-light);">Publish to Live Site</button>
+            <button onclick="exportData()">Export JSON</button>
+            <button class="danger" onclick="resetAll()">Reset</button>
+            <button class="danger" onclick="logout()">Sign Out</button>
+        </div>
+    </header>
+
+    <nav class="tabs" id="tabs">
+        <button class="tab-btn active" data-panel="hero">Banner / Hero</button>
+        <button class="tab-btn" data-panel="bio">Biography</button>
+        <button class="tab-btn" data-panel="contact">Contact</button>
+        <button class="tab-btn" data-panel="research">Research</button>
+        <button class="tab-btn" data-panel="publications">Publications</button>
+        <button class="tab-btn" data-panel="teaching">Teaching</button>
+        <button class="tab-btn" data-panel="lab">Semiotics Lab</button>
+        <button class="tab-btn" data-panel="affiliations">Affiliations</button>
+    </nav>
+
+    <!-- HERO -->
+    <section class="panel active" id="panel-hero">
+        <h2>Banner / Hero</h2>
+        <div class="panel-help">The top of the homepage — name, title, affiliation, and the two role links.</div>
+        <div class="field">
+            <label>Eyebrow text</label>
+            <input data-text-key="hero-eyebrow" type="text">
+        </div>
+        <div class="field">
+            <label>Name (HTML allowed)</label>
+            <input data-text-key="hero-name" type="text">
+            <div class="field-hint">Use &lt;span class="accent"&gt;...&lt;/span&gt; to italicize / orange a portion.</div>
+        </div>
+        <div class="field">
+            <label>Title line</label>
+            <input data-text-key="hero-title" type="text">
+        </div>
+        <div class="field">
+            <label>Affiliations line (graduate groups)</label>
+            <textarea data-text-key="hero-affiliations" rows="2"></textarea>
+        </div>
+        <div class="grid-2">
+            <div class="field">
+                <label>Role 1 — text</label>
+                <input data-text-key="role-1-text" type="text">
+            </div>
+            <div class="field">
+                <label>Role 1 — link URL</label>
+                <input data-link-key="role-1" type="url">
+            </div>
+            <div class="field">
+                <label>Role 2 — text</label>
+                <input data-text-key="role-2-text" type="text">
+            </div>
+            <div class="field">
+                <label>Role 2 — link URL</label>
+                <input data-link-key="role-2" type="url">
+            </div>
+        </div>
+    </section>
+
+    <!-- BIO -->
+    <section class="panel" id="panel-bio">
+        <h2>Biography</h2>
+        <div class="panel-help">The main bio section. HTML tags like &lt;em&gt; for italics are allowed.</div>
+        <div class="field">
+            <label>Paragraph 1</label>
+            <textarea data-text-key="bio-1" rows="4"></textarea>
+        </div>
+        <div class="field">
+            <label>Paragraph 2</label>
+            <textarea data-text-key="bio-2" rows="4"></textarea>
+        </div>
+        <div class="field">
+            <label>Paragraph 3</label>
+            <textarea data-text-key="bio-3" rows="4"></textarea>
+        </div>
+        <div class="field">
+            <label>Pull quote</label>
+            <textarea data-text-key="bio-pullquote" rows="2"></textarea>
+        </div>
+        <div class="field">
+            <label>Paragraph 4</label>
+            <textarea data-text-key="bio-4" rows="4"></textarea>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="panel" id="panel-contact">
+        <h2>Contact &amp; Office</h2>
+        <div class="panel-help">Information shown in the maroon side card.</div>
+        <div class="grid-2">
+            <div class="field">
+                <label>Email — display</label>
+                <input data-text-key="contact-email-text" type="text">
+            </div>
+            <div class="field">
+                <label>Email — mailto link</label>
+                <input data-link-key="contact-email" type="text">
+                <div class="field-hint">Format: mailto:address@example.com</div>
+            </div>
+            <div class="field">
+                <label>Phone</label>
+                <input data-text-key="contact-phone" type="text">
+            </div>
+            <div class="field">
+                <label>Office</label>
+                <input data-text-key="contact-office" type="text">
+            </div>
+        </div>
+        <div class="field">
+            <label>Department / address (HTML allowed, &lt;br&gt; for line breaks)</label>
+            <textarea data-text-key="contact-dept" rows="3"></textarea>
+        </div>
+        <div class="field">
+            <label>Education line</label>
+            <input data-text-key="education" type="text">
+        </div>
+    </section>
+
+    <!-- RESEARCH -->
+    <section class="panel" id="panel-research">
+        <h2>Research</h2>
+        <div class="panel-help">The intro paragraph above the research tiles.</div>
+        <div class="field">
+            <label>Research intro</label>
+            <textarea data-text-key="research-intro" rows="5"></textarea>
+        </div>
+        <div class="info-banner">
+            <strong>Note:</strong> The research interest tiles (12 boxes) and regional pills are currently fixed. To change them, edit the HTML directly in <code>index.html</code> — search for "research-tile".
+        </div>
+    </section>
+
+    <!-- PUBLICATIONS -->
+    <section class="panel" id="panel-publications">
+        <h2>Publications</h2>
+        <div class="panel-help">Add, edit, or remove books, articles, and edited volumes. Each one can have a title, year, journal/publisher info, citation note, and a link.</div>
+
+        <div class="pub-section">
+            <h3>Books</h3>
+            <div id="list-books-edit"></div>
+            <button class="add-btn outline" onclick="addPub('books')">+ Add Book</button>
+        </div>
+        <div class="pub-section">
+            <h3>Articles</h3>
+            <div id="list-articles-edit"></div>
+            <button class="add-btn outline" onclick="addPub('articles')">+ Add Article</button>
+        </div>
+        <div class="pub-section">
+            <h3>Media Activities</h3>
+            <div id="list-media-edit"></div>
+            <button class="add-btn outline" onclick="addPub('media')">+ Add Media Activity</button>
+        </div>
+    </section>
+
+    <!-- TEACHING -->
+    <section class="panel" id="panel-teaching">
+        <h2>Teaching</h2>
+        <div class="panel-help">Add or remove courses. Each course has a code (e.g., ANTH 6030) and a title.</div>
+        <div class="pub-section">
+            <h3>Currently Teaching</h3>
+            <div id="list-current-edit"></div>
+            <button class="add-btn outline" onclick="addCourse('current')">+ Add Current Course</button>
+        </div>
+        <div class="pub-section">
+            <h3>Previously Taught</h3>
+            <div id="list-previous-edit"></div>
+            <button class="add-btn outline" onclick="addCourse('previous')">+ Add Previous Course</button>
+        </div>
+    </section>
+
+    <!-- LAB -->
+    <section class="panel" id="panel-lab">
+        <h2>Penn Semiotics Lab</h2>
+        <div class="panel-help">Edit the description shown in the maroon Semiotics Lab section.</div>
+        <div class="field">
+            <label>Headline</label>
+            <input data-text-key="lab-headline" type="text">
+        </div>
+        <div class="field">
+            <label>Paragraph 1</label>
+            <textarea data-text-key="lab-p1" rows="4"></textarea>
+        </div>
+        <div class="field">
+            <label>Paragraph 2</label>
+            <textarea data-text-key="lab-p2" rows="4"></textarea>
+        </div>
+        <div class="grid-2">
+            <div class="field">
+                <label>Feature 1</label>
+                <input data-text-key="lab-feat-1" type="text">
+            </div>
+            <div class="field">
+                <label>Feature 2</label>
+                <input data-text-key="lab-feat-2" type="text">
+            </div>
+            <div class="field">
+                <label>Feature 3</label>
+                <input data-text-key="lab-feat-3" type="text">
+            </div>
+            <div class="field">
+                <label>Feature 4</label>
+                <input data-text-key="lab-feat-4" type="text">
+            </div>
+        </div>
+    </section>
+
+    <!-- AFFILIATIONS -->
+    <section class="panel" id="panel-affiliations">
+        <h2>Affiliations</h2>
+        <div class="panel-help">Add or remove leadership roles and academic affiliations. HTML allowed (e.g., &lt;em&gt;).</div>
+        <div class="pub-section">
+            <h3>Editorial &amp; Leadership Roles</h3>
+            <div id="list-leadership-edit"></div>
+            <button class="add-btn outline" onclick="addListItem('leadership')">+ Add Role</button>
+        </div>
+        <div class="pub-section">
+            <h3>Academic Affiliations</h3>
+            <div id="list-affiliations-edit"></div>
+            <button class="add-btn outline" onclick="addListItem('affiliations')">+ Add Affiliation</button>
+        </div>
+    </section>
+
+    <div class="save-bar">
+        <div class="save-msg" id="saveMsg">Changes are saved to your browser. Click "Save" to commit.</div>
+        <button onclick="saveAll()">Save Changes</button>
+    </div>
+</div>
+
+<div class="toast" id="toast">Saved</div>
+
+<!-- PUBLISH MODAL -->
+<div id="publishModal" style="display:none;position:fixed;inset:0;z-index:300;background:rgba(42,15,15,0.7);align-items:center;justify-content:center;padding:2rem;">
+    <div style="background:var(--cream-light);max-width:680px;width:100%;border-radius:6px;border-top:5px solid var(--orange-burnt);box-shadow:0 30px 60px rgba(0,0,0,0.3);padding:2.5rem;max-height:90vh;overflow-y:auto;">
+        <h2 style="font-family:var(--font-display);color:var(--maroon-deep);font-size:1.8rem;margin-bottom:0.5rem;">Publish to Live Site</h2>
+        <p style="font-family:var(--font-accent);font-style:italic;color:var(--ink-soft);margin-bottom:1.5rem;font-size:1.05rem;">Make your edits visible to everyone, not just this browser.</p>
+
+        <div style="background:var(--cream);border-left:4px solid var(--orange-burnt);padding:1rem 1.25rem;margin-bottom:1.5rem;border-radius:3px;font-size:0.95rem;line-height:1.55;">
+            <strong style="color:var(--maroon-deep);">Step 1.</strong> Download the <code>content.json</code> file (button below).<br>
+            <strong style="color:var(--maroon-deep);">Step 2.</strong> Upload it to your GitHub repo at the root, replacing any existing <code>content.json</code>.<br>
+            <strong style="color:var(--maroon-deep);">Step 3.</strong> Wait 1–2 minutes for GitHub Pages to rebuild. Refresh the live site — your changes appear for everyone.
+        </div>
+
+        <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+            <button onclick="downloadContentJson()" style="font-family:var(--font-accent);font-size:1rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;padding:0.85rem 1.6rem;background:var(--maroon-deep);color:var(--cream-light);border:none;border-radius:3px;cursor:pointer;">Download content.json</button>
+            <a id="repoLink" href="https://github.com/anyaganger/asif-agha" target="_blank" style="font-family:var(--font-accent);font-size:1rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;padding:0.85rem 1.6rem;background:transparent;color:var(--maroon-deep);border:1px solid var(--maroon-deep);border-radius:3px;text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;">Open Repo ↗</a>
+        </div>
+
+        <details style="background:var(--cream);padding:1rem 1.25rem;border-radius:3px;margin-bottom:1rem;">
+            <summary style="cursor:pointer;font-family:var(--font-accent);font-weight:600;color:var(--maroon-deep);">Detailed upload instructions</summary>
+            <ol style="margin-top:0.75rem;padding-left:1.5rem;line-height:1.7;font-size:0.95rem;">
+                <li>Open <a href="https://github.com/anyaganger/asif-agha" target="_blank">github.com/anyaganger/asif-agha</a></li>
+                <li>If <code>content.json</code> already exists, click it, then click the pencil icon to edit. Paste in the new contents and commit.</li>
+                <li>If it does not exist yet, click <strong>Add file → Upload files</strong>, drag <code>content.json</code> in, and click <strong>Commit changes</strong>.</li>
+                <li>Wait 1–2 minutes, then visit <a href="https://anyaganger.github.io/asif-agha/" target="_blank">anyaganger.github.io/asif-agha</a> — your edits should appear.</li>
+            </ol>
+        </details>
+
+        <button onclick="closePublishModal()" style="font-family:var(--font-accent);font-size:0.9rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:0.6rem 1.2rem;background:transparent;color:var(--ink-soft);border:1px solid var(--line);border-radius:3px;cursor:pointer;">Close</button>
+    </div>
+</div>
+
+<script>
+/* DEFAULTS — must match index.html */
+const DEFAULTS = {
+    publications: {
+        books: [
+            { year: '2015', title: 'Registers of Communication', meta: 'Agha & Frog (eds.) · Studia Fennica Linguistica 18 · Helsinki: Finnish Literature Society', cite: 'Edited volume', url: 'https://www.amazon.com/Registers-Communication-Asif-Agha/dp/9518580170' },
+            { year: '2011', title: 'Mediatized Communication in Complex Societies', meta: 'Special issue of Language & Communication, vol. 31, no. 3 · Guest Editor', cite: 'Edited special issue', url: 'https://www.sciencedirect.com/journal/language-and-communication/vol/31/issue/3' },
+            { year: '2007', title: 'Language and Social Relations', meta: 'Cambridge University Press · Studies in the Social and Cultural Foundations of Language', cite: 'Edward Sapir Prize, 2008', url: 'https://www.amazon.com/Language-Relations-Studies-Cultural-Foundations/dp/0521576857' },
+            { year: '2005', title: 'Discourse Across Speech Events: Intertextuality and Interdiscursivity in Social Life', meta: 'Special issue, Journal of Linguistic Anthropology, 15(1) · with Stanton Wortham, Guest Editors', cite: 'Edited special issue', url: 'https://anthrosource.onlinelibrary.wiley.com/toc/15481395/15/1' },
+            { year: '1993', title: 'Structural Form and Utterance Context in Lhasa Tibetan', meta: 'Grammar and Indexicality in a Non-Configurational Language · Monographs in Linguistics and Philosophy of Language · New York: Peter Lang', cite: 'Monograph', url: 'https://www.peterlang.com/view/title/55591' }
+        ],
+        articles: [
+            { year: '2024', title: 'Enregisterment', meta: 'In Oxford Research Encyclopedia of Linguistics, Mark Aronoff (ed.) · Oxford University Press', cite: '2024a', url: 'https://web.sas.upenn.edu/asifagha/files/2025/03/Agha2024aEnregisterment-.pdf' },
+            { year: '2024', title: 'Questions and Answers', meta: 'Current Anthropology, 65(5): 776–777', cite: '2024b', url: 'https://web.sas.upenn.edu/asifagha/files/2025/03/Agha2024bQuestionsAnswers-.pdf' },
+            { year: '2023', title: 'Norm and Trope in Social Indexicality', meta: 'Chinese Semiotics Studies, 19(4): 569–593', cite: '', url: 'https://web.sas.upenn.edu/asifagha/files/2025/03/Agha2023_NormTrope-.pdf' },
+            { year: '2020', title: 'Place Branding in its Place', meta: 'In Research Companion to Language and Country Branding, pp. 332–347 · I. Theodoropoulou & J. Tovar (eds.) · Routledge', cite: '', url: 'https://web.sas.upenn.edu/asifagha/files/2025/03/Agha2020PlaceBranding.pdf' },
+            { year: '2017', title: 'Money Talk and Conduct from Cowries to Bitcoin', meta: 'Signs and Society, 5(2): 293–355', cite: '', url: 'https://web.sas.upenn.edu/asifagha/files/2018/08/1Agha2017Money-1ridnhk.pdf' },
+            { year: '2015', title: 'Tropes of Branding in Forms of Life', meta: 'Signs and Society, 3(S1): 174–194', cite: '2015a', url: 'https://web.sas.upenn.edu/asifagha/files/2018/08/2Agha2015aBranding-2b2eccy.pdf' },
+            { year: '2015', title: 'Chronotopic Formulations and Kinship Behaviors in Social History', meta: 'Anthropological Quarterly, 88(2): 549–564', cite: '2015b', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/3Agha2015bKinshpChr-18cyn2s.pdf' },
+            { year: '2015', title: 'Growing Up Bilingual in Copenhagen', meta: 'In Everyday Languaging, pp. 243–253 · L. Madsen, M.S. Karrebaek & J. Moller (eds.) · Mouton de Gruyter', cite: '2015c', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/4Agha2015cBilingual-1malz5m.pdf' },
+            { year: '2015', title: 'An Introduction to Registers of Communication', meta: 'with Frog · In Registers of Communication, pp. 13–23 · Studia Fennica Linguistica 18', cite: '2015d', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/5Agha2015eRegCommunication-1vhs77n.pdf' },
+            { year: '2015', title: 'Enregisterment and Communication in Social History', meta: 'In Registers of Communication, pp. 27–53 · Studia Fennica Linguistica 18', cite: '2015e', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/6Agha2015fEnregistermentCommunicationSocialHistory-19b8os7.pdf' },
+            { year: '2015', title: 'Tropes of Slang', meta: 'Signs and Society, 3(2): 306–330', cite: '2015f', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/7Agha2015dSlang-w4uf1y.pdf' },
+            { year: '2012', title: 'Mediatized Projects at State Peripheries', meta: 'Language and Communication, 32(2): 98–101', cite: '', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/8Agha2012MdzProjects-1c92bkb.pdf' },
+            { year: '2011', title: 'Commodity Registers', meta: 'Journal of Linguistic Anthropology, 21(1): 22–53', cite: '2011a', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/9Agha2011aCommodityRegisters-103ha6o.pdf' },
+            { year: '2011', title: 'Meet Mediatization', meta: 'Language and Communication, 31(3): 163–170', cite: '2011b', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/10Agha2011bMediatization-24r3048.pdf' },
+            { year: '2011', title: 'Small and Large Scale Forms of Personhood', meta: 'Language and Communication, 31(3): 171–180', cite: '2011c', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/11Agha2011cScales-1g3s1pl.pdf' },
+            { year: '2010', title: 'Recycling Mediatized Personae across Participation Frameworks', meta: 'Pragmatics and Society, 1(2): 311–319', cite: '', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/12Agha2010MdzPers-293pa59.pdf' },
+            { year: '2009', title: 'Honorific Language', meta: 'In Pragmatics Encyclopedia, 1st ed., pp. 224–227 · Louise Cummings (ed.) · Routledge', cite: '2009a', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/13Agha2009bHonLang-15ky65p.pdf' },
+            { year: '2009', title: 'What Do Bilinguals Do? A Commentary', meta: 'In Beyond Yellow English, pp. 253–260 · A. Reyes & A. Lo (eds.) · Oxford University Press', cite: '2009c', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/14Agha2009cBilinguals-2j2fpdq.pdf' },
+            { year: '2007', title: 'The Object Called "Language" and the Subject of Linguistics', meta: 'Journal of English Linguistics, 35(3): 217–235', cite: '2007a', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/15Agha2007aLangLinguistics-26qjanf.pdf' },
+            { year: '2007', title: 'Recombinant Selves in Mass Mediated Space-Time', meta: 'Language and Communication, 27: 320–335', cite: '2007b', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/17Agha2005aSemiosisEncounters-1xyypq6.pdf' },
+            { year: '2005', title: 'Introduction: Semiosis Across Encounters', meta: 'Journal of Linguistic Anthropology, 15(1): 1–5', cite: '2005a', url: '' },
+            { year: '2005', title: 'Voice, Footing, Enregisterment', meta: 'Journal of Linguistic Anthropology, 15(1): 38–59', cite: '2005b', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/18Agha2005bVoice-23yvj0v.pdf' },
+            { year: '2004', title: 'Registers of Language', meta: 'In A Companion to Linguistic Anthropology, pp. 23–45 · A. Duranti (ed.) · Blackwell', cite: '', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/19Agha2004RegistersOfLang-13dji2r.pdf' },
+            { year: '2003', title: 'The Social Life of Cultural Value', meta: 'Language and Communication, 23(3/4): 231–273', cite: '2003a', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/20Agha2003aSocial-Life-2hx9sdy.pdf' },
+            { year: '2003', title: 'Tibetan Book of the Dead', meta: 'In Encyclopedia of Death and Dying, pp. 896–898 · R. Kastenbaum (ed.) · Macmillan', cite: '2003b', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/21Agha2003bTibetan-Book-1v7qwc7.pdf' },
+            { year: '2002', title: 'Honorific Registers', meta: 'In Culture, Interaction and Language, pp. 21–63 · K. Kataoka & S. Ide (eds.) · Tokyo: Hituzisyobo', cite: '', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/22Agha2002Honorific-Registers-13mzkti.pdf' },
+            { year: '1999', title: 'Register', meta: 'Journal of Linguistic Anthropology, 9(1–2): 216–219', cite: '', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/23Agha1999aRegister-2d98d0u.pdf' },
+            { year: '1998', title: 'Stereotypes and Registers of Honorific Language', meta: 'Language in Society, 27(2): 151–194', cite: '1998a', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/24Agha1998aStereotypes-Registers-1ra0cc3.pdf' },
+            { year: '1998', title: 'Form and Function in Urdu-Hindi Verb Inflection', meta: 'Yearbook of South Asian Languages and Linguistics, 1: 105–133', cite: '1998b', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/25Agha1998bForm-Function-copy-18q9av8.pdf' },
+            { year: '1997', title: '‘Concept’ and ‘Communication’ in Evolutionary Terms', meta: 'Semiotica, 116(2/4): 189–215', cite: '1997a', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/26Agha1997aConceptComm-1awwed8.pdf' },
+            { year: '1997', title: 'Tropic Aggression in the Clinton-Dole Presidential Debate', meta: 'Pragmatics, 7(4): 461–497', cite: '1997b', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/27Agha1997bTropic-Aggression-286v804.pdf' },
+            { year: '1996', title: 'Schema and Superposition in Spatial Deixis', meta: 'Anthropological Linguistics, 38(4): 643–682', cite: '1996a', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/28Agha1996aSpatialDeixis-usuvp4.pdf' },
+            { year: '1996', title: 'Rhetoric', meta: 'In Encyclopedia of Cultural Anthropology, 3: 1115–1119 · D. Levinson & M. Ember (eds.) · Henry Holt', cite: '1996b', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/29Agha1996bRhetoric-1evrywr.pdf' },
+            { year: '1995', title: 'Process and Personality', meta: 'Semiotica, 107(1/2): 125–146', cite: '', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/30Agha1995aProcessPersonality-y999mn.pdf' },
+            { year: '1994', title: 'Honorification', meta: 'Annual Review of Anthropology, 23: 277–302', cite: '1994a', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/31Agha1994bHonorification-1n5dw6t.pdf' },
+            { year: '1994', title: 'The Semantics and Pragmatics of Verb Classifiers in Urdu-Hindi', meta: 'Proceedings of the Berkeley Linguistics Society, 20: 14–27', cite: '1994b', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/32Agha1994aVerbClassifiers-2987ql8.pdf' },
+            { year: '1993', title: 'Grammatical and Indexical Convention in Honorific Discourse', meta: 'Journal of Linguistic Anthropology, 3(2): 131–163', cite: '', url: 'https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/1/494/files/2018/08/33Agha1993bGrammatical-and-Indexical-Convention-2k88h14.pdf' }
+        ],
+        media: [
+            { year: '2005', title: 'Interview, All Things Considered with Robert Siegel', meta: 'National Public Radio · May 3, 2005', cite: '', url: 'http://www.npr.org/templates/story/story.php?storyId=4633769' },
+            { year: '2004', title: 'Panelist, "The Rhetoric of the Presidential Debates"', meta: 'Odyssey · WBEZ Chicago Public Radio · hosted by Gretchen Helfrich · October 20, 2004', cite: '', url: 'http://www.chicagopublicradio.org/audio_library/od_raoct04.asp#20' },
+            { year: '2002', title: 'Panelist, "Language & Political Identity"', meta: 'Odyssey · WBEZ Chicago Public Radio · hosted by Gretchen Helfrich · September 12, 2002', cite: '', url: 'http://www.chicagopublicradio.org/audio_library/od_rasep02.asp#020912' }
+        ]
+    },
+    currentCourses: [
+        { code: 'ANTH 6030', title: 'Language in Culture and Society' },
+        { code: 'ANTH 6280', title: 'Language in Culture and Society: Special Topics' },
+        { code: 'ANTH 6310', title: 'Grammatical Categories' },
+        { code: 'ANTH 6580', title: 'Discourse-Centered Research Seminar' },
+        { code: 'ANTH 7030', title: 'Readings & Research in Linguistic Anthropology' }
+    ],
+    previousCourses: [
+        { code: 'ANTH 618', title: 'Mediatized Culture in Contemporary Society' }
+    ],
+    leadership: [
+        'President, <em>Society for Linguistic Anthropology</em>',
+        'Editor-in-Chief, <em>Signs and Society</em>',
+        'Director, <em>Penn Semiotics Lab</em>',
+        'Former Editor-in-Chief, <em>Journal of Linguistic Anthropology</em>',
+        'Former Fellow, <em>Stanford Center for Advanced Study in the Behavioral Sciences</em>'
+    ],
+    affiliations: [
+        'Graduate Group in <em>Linguistics</em>',
+        'Graduate Group in <em>History & Sociology of Science</em>',
+        'Graduate Group in <em>Folklore</em>',
+        'Graduate Group in <em>South Asian Studies</em>',
+        'Graduate Group in <em>International Studies</em>',
+        '<em>Graduate School of Education</em>',
+        'Affiliated Faculty, <em>Asian American Studies</em>',
+        'Associate Member, <em>Center for East Asian Studies</em>'
+    ]
+};
+
+const TEXT_DEFAULTS = {
+    'hero-eyebrow': 'University of Pennsylvania',
+    'hero-name': 'Asif <span class="accent">Agha</span>',
+    'hero-title': 'Professor of Anthropology, University of Pennsylvania',
+    'hero-affiliations': 'Graduate Groups in Anthropology, Linguistics, History & Sociology of Science, South Asian Studies, International Studies, and Education.',
+    'role-1-text': 'Director, Penn Semiotics Lab',
+    'role-2-text': 'Editor-in-Chief, Signs and Society',
+    'bio-1': 'Dr. Asif Agha is internationally known for his work on language in society. His research focuses on the structure and organization of human language and its communicative uses in human affairs; on the role of communication in giving rise to forms of social organization; and on the communicative organization of institutions of media, law, economy, science, politics, and education.',
+    'bio-2': 'As a research mentor, teacher, and Ph.D. advisor, he has helped many Educational Linguistics students and other GSE students complete their doctoral work, get their work published in major journals, and find jobs at major universities across the United States and Europe.',
+    'bio-3': 'Dr. Agha teaches courses in the Department of Anthropology (his primary appointment); at Penn GSE; and in the Graduate Groups in Anthropology, Linguistics, History and Sociology of Science, South Asian Studies, and International Studies.',
+    'bio-pullquote': 'His book <em>Language and Social Relations</em> was awarded The Edward Sapir Prize for best book in 2008.',
+    'bio-4': 'He has served as editor-in-chief of the <em>Journal of Linguistic Anthropology</em> and as fellow of the Stanford Center for Advanced Study in the Behavioral Sciences. He is President of the Society for Linguistic Anthropology, Editor-in-Chief of <em>Signs and Society</em>, and Director of the Penn Semiotics Lab.',
+    'contact-email-text': 'asifagha@sas.upenn.edu',
+    'contact-phone': '215-898-4110',
+    'contact-office': 'University Museum, Room 511',
+    'contact-dept': 'Department of Anthropology<br>University of Pennsylvania<br>Philadelphia, PA 19104',
+    'education': 'Ph.D., University of Chicago, 1990',
+    'research-intro': 'The structure and organization of human language and its use in human affairs; the role of communication in giving rise to forms of social organization; and the communicative organization of institutions through which contemporary societies imagine themselves.',
+    'lab-headline': 'A research collective at the University of Pennsylvania.',
+    'lab-p1': 'The Penn Semiotics Lab, directed by Professor Agha, is an interdisciplinary research collective dedicated to the study of signs, communication, and meaning-making in social life. It brings together graduate students, faculty, and visiting scholars from anthropology, linguistics, education, and adjacent fields.',
+    'lab-p2': 'Through colloquia, working groups, and collaborative projects, the lab explores how language, image, gesture, and other semiotic forms organize the social world — from face-to-face encounters to mass-mediated publics.',
+    'lab-feat-1': 'Cross-disciplinary semiotic inquiry rooted in linguistic anthropology.',
+    'lab-feat-2': 'Language, mediatization, and forms of social organization.',
+    'lab-feat-3': 'Graduate students, faculty, and visiting scholars at Penn.',
+    'lab-feat-4': 'Workshops, conferences, and the journal Signs and Society.'
+};
+
+const LINK_DEFAULTS = {
+    'role-1': 'https://www.semiotics-lab.org/',
+    'role-2': 'https://www.cambridge.org/core/journals/signs-and-society',
+    'contact-email': 'mailto:asifagha@sas.upenn.edu'
+};
+
+const STORAGE_KEY = 'aghaSiteContent_v1';
+const PASSWORD = 'agha';
+
+let workingData = null;
+let workingText = null;
+let workingLinks = null;
+
+/* AUTH */
+function tryLogin() {
+    const input = document.getElementById('pwd');
+    const err = document.getElementById('err');
+    if (input.value === PASSWORD) {
+        sessionStorage.setItem('aghaAdminAuth', '1');
+        showApp();
+    } else {
+        err.textContent = 'Incorrect password';
+        input.value = '';
+        input.focus();
+        setTimeout(() => err.textContent = '', 3000);
+    }
+}
+document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('pwd').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') tryLogin();
+    });
+    if (sessionStorage.getItem('aghaAdminAuth') === '1') showApp();
+});
+
+function logout() {
+    sessionStorage.removeItem('aghaAdminAuth');
+    location.reload();
+}
+
+function showApp() {
+    document.getElementById('gate').style.display = 'none';
+    document.getElementById('app').classList.add('visible');
+    bootstrap();
+}
+
+/* BOOTSTRAP */
+async function bootstrap() {
+    // Cascade: DEFAULTS → published content.json → localStorage edits
+    let data = JSON.parse(JSON.stringify(DEFAULTS));
+    let text = Object.assign({}, TEXT_DEFAULTS);
+    let links = Object.assign({}, LINK_DEFAULTS);
+
+    try {
+        const res = await fetch('content.json', { cache: 'no-store' });
+        if (res.ok) {
+            const pub = await res.json();
+            if (pub.content) data = Object.assign(data, pub.content);
+            if (pub.text) text = Object.assign(text, pub.text);
+            if (pub.links) links = Object.assign(links, pub.links);
+        }
+    } catch (e) { /* file may not exist yet — that's fine */ }
+
+    try {
+        const localData = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (localData) data = Object.assign(data, localData);
+    } catch (e) {}
+    try {
+        const localText = JSON.parse(localStorage.getItem(STORAGE_KEY + '_text') || '{}');
+        text = Object.assign(text, localText);
+    } catch (e) {}
+    try {
+        const localLinks = JSON.parse(localStorage.getItem(STORAGE_KEY + '_links') || '{}');
+        links = Object.assign(links, localLinks);
+    } catch (e) {}
+
+    workingData = data;
+    workingText = text;
+    workingLinks = links;
+
+    renderTextFields();
+    renderLinkFields();
+    renderPublicationsEdit();
+    renderCoursesEdit();
+    renderListsEdit();
+    setupTabs();
+}
+
+function renderTextFields() {
+    document.querySelectorAll('[data-text-key]').forEach(el => {
+        const key = el.getAttribute('data-text-key');
+        el.value = workingText[key] || '';
+        el.addEventListener('input', () => { workingText[key] = el.value; });
+    });
+}
+function renderLinkFields() {
+    document.querySelectorAll('[data-link-key]').forEach(el => {
+        const key = el.getAttribute('data-link-key');
+        el.value = workingLinks[key] || '';
+        el.addEventListener('input', () => { workingLinks[key] = el.value; });
+    });
+}
+
+/* PUBLICATIONS */
+function renderPublicationsEdit() {
+    ['books','articles','media'].forEach(g => {
+        const container = document.getElementById('list-' + g + '-edit');
+        container.innerHTML = '';
+        workingData.publications[g].forEach((p, idx) => {
+            container.appendChild(buildPubCard(g, idx, p));
+        });
+    });
+}
+function buildPubCard(group, idx, p) {
+    const card = document.createElement('div');
+    card.className = 'pub-card';
+    card.innerHTML = `
+        <button class="remove-btn" data-action="remove-pub" data-group="${group}" data-idx="${idx}">Remove</button>
+        <div class="row"><label>Year</label><input type="text" data-pub="year" value="${escapeAttr(p.year)}"></div>
+        <div class="row"><label>Title</label><input type="text" data-pub="title" value="${escapeAttr(p.title)}"></div>
+        <div class="row"><label>Meta</label><input type="text" data-pub="meta" value="${escapeAttr(p.meta || '')}" placeholder="Journal / publisher / details"></div>
+        <div class="row"><label>Citation</label><input type="text" data-pub="cite" value="${escapeAttr(p.cite || '')}" placeholder="e.g., 4,280+ citations"></div>
+        <div class="row"><label>URL</label><input type="url" data-pub="url" value="${escapeAttr(p.url || '')}" placeholder="https://..."></div>
+    `;
+    card.querySelectorAll('input[data-pub]').forEach(input => {
+        input.addEventListener('input', () => {
+            const field = input.getAttribute('data-pub');
+            workingData.publications[group][idx][field] = input.value;
+        });
+    });
+    card.querySelector('[data-action="remove-pub"]').addEventListener('click', () => {
+        if (confirm('Remove this publication?')) {
+            workingData.publications[group].splice(idx, 1);
+            renderPublicationsEdit();
+        }
+    });
+    return card;
+}
+function addPub(group) {
+    workingData.publications[group].push({ year: '', title: '', meta: '', cite: '', url: '' });
+    renderPublicationsEdit();
+}
+
+/* COURSES */
+function renderCoursesEdit() {
+    renderCourseList('current', 'currentCourses');
+    renderCourseList('previous', 'previousCourses');
+}
+function renderCourseList(slug, key) {
+    const container = document.getElementById('list-' + slug + '-edit');
+    container.innerHTML = '';
+    workingData[key].forEach((c, idx) => {
+        const card = document.createElement('div');
+        card.className = 'course-card-edit pub-card';
+        card.innerHTML = `
+            <button class="remove-btn" data-action="remove-course">Remove</button>
+            <div class="row"><label>Code</label><input type="text" data-cc="code" value="${escapeAttr(c.code)}"></div>
+            <div class="row"><label>Title</label><input type="text" data-cc="title" value="${escapeAttr(c.title)}"></div>
+        `;
+        card.querySelectorAll('input[data-cc]').forEach(input => {
+            input.addEventListener('input', () => {
+                const f = input.getAttribute('data-cc');
+                workingData[key][idx][f] = input.value;
+            });
+        });
+        card.querySelector('[data-action="remove-course"]').addEventListener('click', () => {
+            if (confirm('Remove this course?')) {
+                workingData[key].splice(idx, 1);
+                renderCoursesEdit();
+            }
+        });
+        container.appendChild(card);
+    });
+}
+function addCourse(slug) {
+    const key = slug === 'current' ? 'currentCourses' : 'previousCourses';
+    workingData[key].push({ code: '', title: '' });
+    renderCoursesEdit();
+}
+
+/* LISTS (leadership, affiliations) */
+function renderListsEdit() {
+    renderListPanel('leadership', 'leadership');
+    renderListPanel('affiliations', 'affiliations');
+}
+function renderListPanel(slug, key) {
+    const container = document.getElementById('list-' + slug + '-edit');
+    container.innerHTML = '';
+    workingData[key].forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'list-card-edit pub-card';
+        card.innerHTML = `
+            <button class="remove-btn" data-action="remove-item">Remove</button>
+            <div class="row"><label>Item</label><input type="text" data-item value="${escapeAttr(item)}"></div>
+        `;
+        card.querySelector('input[data-item]').addEventListener('input', (e) => {
+            workingData[key][idx] = e.target.value;
+        });
+        card.querySelector('[data-action="remove-item"]').addEventListener('click', () => {
+            if (confirm('Remove this item?')) {
+                workingData[key].splice(idx, 1);
+                renderListsEdit();
+            }
+        });
+        container.appendChild(card);
+    });
+}
+function addListItem(slug) {
+    workingData[slug].push('');
+    renderListsEdit();
+}
+
+/* TABS */
+function setupTabs() {
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const target = btn.getAttribute('data-panel');
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+            document.getElementById('panel-' + target).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    });
+}
+
+/* SAVE / EXPORT / RESET */
+function saveAll() {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(workingData));
+        localStorage.setItem(STORAGE_KEY + '_text', JSON.stringify(workingText));
+        localStorage.setItem(STORAGE_KEY + '_links', JSON.stringify(workingLinks));
+        toast('Saved successfully');
+    } catch (e) {
+        toast('Save failed: ' + e.message, true);
+    }
+}
+function exportData() {
+    const payload = {
+        content: workingData,
+        text: workingText,
+        links: workingLinks,
+        exportedAt: new Date().toISOString()
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'asif-agha-content-' + new Date().toISOString().slice(0,10) + '.json';
+    a.click();
+    URL.revokeObjectURL(url);
+    toast('Exported as JSON');
+}
+
+function publishLive() {
+    saveAll();
+    document.getElementById('publishModal').style.display = 'flex';
+}
+function closePublishModal() {
+    document.getElementById('publishModal').style.display = 'none';
+}
+function downloadContentJson() {
+    const payload = {
+        content: workingData,
+        text: workingText,
+        links: workingLinks,
+        publishedAt: new Date().toISOString()
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'content.json';
+    a.click();
+    URL.revokeObjectURL(url);
+    toast('Downloaded — now upload to GitHub');
+}
+function resetAll() {
+    if (!confirm('This will reset ALL edits to defaults. Continue?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(STORAGE_KEY + '_text');
+    localStorage.removeItem(STORAGE_KEY + '_links');
+    bootstrap();
+    toast('Reset to defaults');
+}
+
+/* UTILS */
+function escapeAttr(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+}
+function toast(msg, isError) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.toggle('error', !!isError);
+    t.classList.add('show');
+    clearTimeout(window._toastT);
+    window._toastT = setTimeout(() => t.classList.remove('show'), 2400);
+}
+</script>
+
+</body>
+</html>
