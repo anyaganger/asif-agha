@@ -389,6 +389,7 @@
         <button class="tab-btn" data-panel="teaching">Teaching</button>
         <button class="tab-btn" data-panel="lab">Semiotics Lab</button>
         <button class="tab-btn" data-panel="affiliations">Affiliations</button>
+        <button class="tab-btn" data-panel="github" style="margin-left:auto;color:var(--orange-burnt);">⚙ GitHub Setup</button>
     </nav>
 
     <!-- HERO -->
@@ -594,6 +595,75 @@
         </div>
     </section>
 
+    <!-- GITHUB SETUP -->
+    <section class="panel" id="panel-github">
+        <h2>GitHub Setup</h2>
+        <div class="panel-help">Configure this once so the <strong>Publish to Live Site</strong> button updates the live site directly, no file uploads needed.</div>
+
+        <div class="info-banner">
+            <strong>What this does:</strong> When you click <em>Publish to Live Site</em>, the admin will commit your changes directly to the GitHub repository via the GitHub API. Your edits go live in 1–2 minutes — no need to download or upload any files.
+        </div>
+
+        <div class="info-banner" style="border-left-color:#b3261e;">
+            <strong>Security note:</strong> Your GitHub Personal Access Token is stored in this browser only (in localStorage). It is never sent anywhere except to GitHub when you publish. Anyone with access to this browser could read it — so use a token with the minimum permissions described below, and only on a device you trust.
+        </div>
+
+        <div class="grid-2">
+            <div class="field">
+                <label>Repository owner (GitHub username)</label>
+                <input id="gh-owner" type="text" placeholder="e.g., anyaganger">
+                <div class="field-hint">The GitHub account that owns the repository.</div>
+            </div>
+            <div class="field">
+                <label>Repository name</label>
+                <input id="gh-repo" type="text" placeholder="e.g., asif-agha">
+            </div>
+            <div class="field">
+                <label>Branch</label>
+                <input id="gh-branch" type="text" placeholder="main" value="main">
+            </div>
+            <div class="field">
+                <label>Content file path</label>
+                <input id="gh-path" type="text" placeholder="content.json" value="content.json">
+                <div class="field-hint">Usually just <code>content.json</code> at the repo root.</div>
+            </div>
+        </div>
+
+        <div class="field">
+            <label>GitHub Personal Access Token</label>
+            <input id="gh-token" type="password" placeholder="github_pat_... or ghp_..." autocomplete="off">
+            <div class="field-hint">Pasted token is hidden. Generated via the steps below.</div>
+        </div>
+
+        <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin:1rem 0 2rem;">
+            <button class="add-btn" onclick="saveGithubSettings()">Save GitHub Settings</button>
+            <button class="add-btn outline" onclick="testGithubConnection()">Test Connection</button>
+            <button class="add-btn outline" style="border-color:#b3261e;color:#b3261e;" onclick="clearGithubToken()">Clear Token</button>
+        </div>
+
+        <div id="gh-status" style="font-family:var(--font-accent);font-style:italic;font-size:1rem;padding:1rem;border-radius:3px;background:var(--cream);margin-bottom:2rem;">
+            Not configured yet.
+        </div>
+
+        <h3 style="font-family:var(--font-display);color:var(--maroon-deep);margin-bottom:1rem;font-size:1.4rem;">How to generate a Personal Access Token</h3>
+
+        <ol style="line-height:1.8;font-size:1rem;padding-left:1.5rem;background:var(--cream-light);padding:1.5rem 1.5rem 1.5rem 3rem;border-radius:4px;border-left:4px solid var(--orange-burnt);">
+            <li>Go to <a href="https://github.com/settings/personal-access-tokens/new" target="_blank">github.com/settings/personal-access-tokens/new</a> (Fine-grained tokens).</li>
+            <li><strong>Token name:</strong> something like <code>asif-agha-website-admin</code>.</li>
+            <li><strong>Expiration:</strong> pick a long duration (90 days, 1 year, or no expiration). Set a reminder to refresh it when it expires.</li>
+            <li><strong>Resource owner:</strong> select the account that owns the repository (the value you typed in "Repository owner" above).</li>
+            <li><strong>Repository access:</strong> choose <em>Only select repositories</em> → select <code>asif-agha</code> (or whatever the repo is named).</li>
+            <li><strong>Permissions:</strong> expand <em>Repository permissions</em>, find <strong>Contents</strong>, set it to <strong>Read and write</strong>. (Leave everything else as "No access".)</li>
+            <li>Click <strong>Generate token</strong>, copy the token (starts with <code>github_pat_</code>), and paste it into the field above.</li>
+            <li>Click <strong>Save GitHub Settings</strong>, then <strong>Test Connection</strong>.</li>
+        </ol>
+
+        <h3 style="font-family:var(--font-display);color:var(--maroon-deep);margin:2rem 0 1rem;font-size:1.4rem;">Once configured</h3>
+        <p style="font-size:1rem;line-height:1.7;">
+            Just click the orange <strong>Publish to Live Site</strong> button at the top right whenever you've made edits and want them live. The admin will commit them to GitHub for you. Wait 1–2 minutes after publishing for GitHub Pages to rebuild, then refresh the live site to confirm the changes.
+        </p>
+    </section>
+
     <div class="save-bar">
         <div class="save-msg" id="saveMsg">Changes are saved to your browser. Click "Save" to commit.</div>
         <button onclick="saveAll()">Save Changes</button>
@@ -608,25 +678,36 @@
         <h2 style="font-family:var(--font-display);color:var(--maroon-deep);font-size:1.8rem;margin-bottom:0.5rem;">Publish to Live Site</h2>
         <p style="font-family:var(--font-accent);font-style:italic;color:var(--ink-soft);margin-bottom:1.5rem;font-size:1.05rem;">Make your edits visible to everyone, not just this browser.</p>
 
-        <div style="background:var(--cream);border-left:4px solid var(--orange-burnt);padding:1rem 1.25rem;margin-bottom:1.5rem;border-radius:3px;font-size:0.95rem;line-height:1.55;">
-            <strong style="color:var(--maroon-deep);">Step 1.</strong> Download the <code>content.json</code> file (button below).<br>
-            <strong style="color:var(--maroon-deep);">Step 2.</strong> Upload it to your GitHub repo at the root, replacing any existing <code>content.json</code>.<br>
-            <strong style="color:var(--maroon-deep);">Step 3.</strong> Wait 1–2 minutes for GitHub Pages to rebuild. Refresh the live site — your changes appear for everyone.
+        <!-- GitHub-API path (only visible when configured) -->
+        <div id="publish-via-gh" style="display:none;background:var(--cream);border-left:4px solid #2d6a4f;padding:1.25rem 1.5rem;margin-bottom:1.5rem;border-radius:3px;">
+            <strong style="color:#2d6a4f;font-family:var(--font-display);font-size:1.1rem;">✓ GitHub is configured</strong>
+            <p style="font-size:0.95rem;line-height:1.55;margin:0.75rem 0;">One click and your changes go live. The admin will commit <code>content.json</code> directly to your GitHub repo.</p>
+            <button onclick="publishViaGithub()" id="publish-gh-btn" style="font-family:var(--font-accent);font-size:1rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;padding:0.85rem 1.6rem;background:#2d6a4f;color:white;border:none;border-radius:3px;cursor:pointer;">Publish to GitHub Now</button>
+            <div id="publish-gh-status" style="margin-top:0.75rem;font-family:var(--font-body);font-size:0.95rem;color:var(--ink-soft);"></div>
         </div>
 
-        <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;">
-            <button onclick="downloadContentJson()" style="font-family:var(--font-accent);font-size:1rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;padding:0.85rem 1.6rem;background:var(--maroon-deep);color:var(--cream-light);border:none;border-radius:3px;cursor:pointer;">Download content.json</button>
-            <a id="repoLink" href="https://github.com/anyaganger/asif-agha" target="_blank" style="font-family:var(--font-accent);font-size:1rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;padding:0.85rem 1.6rem;background:transparent;color:var(--maroon-deep);border:1px solid var(--maroon-deep);border-radius:3px;text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;">Open Repo ↗</a>
+        <!-- Setup prompt (only visible when NOT configured) -->
+        <div id="publish-needs-setup" style="display:none;background:var(--cream);border-left:4px solid var(--orange-burnt);padding:1.25rem 1.5rem;margin-bottom:1.5rem;border-radius:3px;">
+            <strong style="color:var(--maroon-deep);">One-time setup needed for direct publishing</strong>
+            <p style="font-size:0.95rem;line-height:1.55;margin:0.5rem 0;">Set up GitHub once and you'll be able to publish with a single click. Go to the <strong>⚙ GitHub Setup</strong> tab to configure.</p>
+            <button onclick="closePublishModal(); document.querySelector('[data-panel=github]').click();" style="font-family:var(--font-accent);font-size:0.9rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;padding:0.7rem 1.3rem;background:var(--maroon-deep);color:var(--cream-light);border:none;border-radius:3px;cursor:pointer;margin-top:0.5rem;">Go to GitHub Setup</button>
         </div>
 
+        <!-- Manual fallback (always visible) -->
         <details style="background:var(--cream);padding:1rem 1.25rem;border-radius:3px;margin-bottom:1rem;">
-            <summary style="cursor:pointer;font-family:var(--font-accent);font-weight:600;color:var(--maroon-deep);">Detailed upload instructions</summary>
-            <ol style="margin-top:0.75rem;padding-left:1.5rem;line-height:1.7;font-size:0.95rem;">
-                <li>Open <a href="https://github.com/anyaganger/asif-agha" target="_blank">github.com/anyaganger/asif-agha</a></li>
-                <li>If <code>content.json</code> already exists, click it, then click the pencil icon to edit. Paste in the new contents and commit.</li>
-                <li>If it does not exist yet, click <strong>Add file → Upload files</strong>, drag <code>content.json</code> in, and click <strong>Commit changes</strong>.</li>
-                <li>Wait 1–2 minutes, then visit <a href="https://anyaganger.github.io/asif-agha/" target="_blank">anyaganger.github.io/asif-agha</a> — your edits should appear.</li>
+            <summary style="cursor:pointer;font-family:var(--font-accent);font-weight:600;color:var(--maroon-deep);">Manual fallback: download &amp; upload yourself</summary>
+            <p style="margin-top:0.75rem;font-size:0.95rem;line-height:1.55;">If you'd rather not configure GitHub here, you can download the file and upload it yourself.</p>
+            <ol style="margin-top:0.5rem;padding-left:1.5rem;line-height:1.7;font-size:0.95rem;">
+                <li>Click <strong>Download content.json</strong>.</li>
+                <li>Open your repo on github.com.</li>
+                <li>If <code>content.json</code> already exists, click it → trash icon → commit. Then re-upload the new one via <strong>Add file → Upload files</strong>.</li>
+                <li>If it does not exist yet, click <strong>Add file → Upload files</strong>, drag <code>content.json</code> in, click <strong>Commit changes</strong>.</li>
+                <li>Wait 1–2 minutes, then refresh the live site.</li>
             </ol>
+            <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:1rem;">
+                <button onclick="downloadContentJson()" style="font-family:var(--font-accent);font-size:0.9rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:0.6rem 1.2rem;background:var(--maroon-deep);color:var(--cream-light);border:none;border-radius:3px;cursor:pointer;">Download content.json</button>
+                <a id="repoLink" href="https://github.com/anyaganger/asif-agha" target="_blank" style="font-family:var(--font-accent);font-size:0.9rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:0.6rem 1.2rem;background:transparent;color:var(--maroon-deep);border:1px solid var(--maroon-deep);border-radius:3px;text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;">Open Repo ↗</a>
+            </div>
         </details>
 
         <button onclick="closePublishModal()" style="font-family:var(--font-accent);font-size:0.9rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:0.6rem 1.2rem;background:transparent;color:var(--ink-soft);border:1px solid var(--line);border-radius:3px;cursor:pointer;">Close</button>
@@ -830,6 +911,7 @@ async function bootstrap() {
     renderCoursesEdit();
     renderListsEdit();
     setupTabs();
+    loadGithubSettingsIntoForm();
 }
 
 function renderTextFields() {
@@ -1001,17 +1083,28 @@ function exportData() {
 function publishLive() {
     saveAll();
     document.getElementById('publishModal').style.display = 'flex';
+    // Show GH publish path if configured, otherwise show setup prompt
+    const cfg = getGithubSettings();
+    document.getElementById('publish-via-gh').style.display = cfg.ready ? 'block' : 'none';
+    document.getElementById('publish-needs-setup').style.display = cfg.ready ? 'none' : 'block';
+    document.getElementById('publish-gh-status').textContent = '';
+    if (cfg.ready) {
+        document.getElementById('repoLink').setAttribute('href', `https://github.com/${cfg.owner}/${cfg.repo}`);
+    }
 }
 function closePublishModal() {
     document.getElementById('publishModal').style.display = 'none';
 }
-function downloadContentJson() {
-    const payload = {
+function buildContentPayload() {
+    return {
         content: workingData,
         text: workingText,
         links: workingLinks,
         publishedAt: new Date().toISOString()
     };
+}
+function downloadContentJson() {
+    const payload = buildContentPayload();
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -1020,6 +1113,148 @@ function downloadContentJson() {
     a.click();
     URL.revokeObjectURL(url);
     toast('Downloaded — now upload to GitHub');
+}
+
+/* ============================================================
+   GITHUB API PUBLISHING
+   ============================================================ */
+const GH_KEY = 'aghaGithubSettings_v1';
+
+function getGithubSettings() {
+    try {
+        const raw = localStorage.getItem(GH_KEY);
+        if (!raw) return { ready: false };
+        const s = JSON.parse(raw);
+        const ready = !!(s.owner && s.repo && s.branch && s.path && s.token);
+        return { ...s, ready };
+    } catch (e) { return { ready: false }; }
+}
+
+function saveGithubSettings() {
+    const settings = {
+        owner: document.getElementById('gh-owner').value.trim(),
+        repo: document.getElementById('gh-repo').value.trim(),
+        branch: document.getElementById('gh-branch').value.trim() || 'main',
+        path: document.getElementById('gh-path').value.trim() || 'content.json',
+        token: document.getElementById('gh-token').value.trim()
+    };
+    if (!settings.owner || !settings.repo || !settings.token) {
+        updateGhStatus('Missing required fields (owner, repo, token).', false);
+        return;
+    }
+    localStorage.setItem(GH_KEY, JSON.stringify(settings));
+    updateGhStatus('Saved. Click Test Connection to verify.', true);
+    toast('GitHub settings saved');
+}
+
+function clearGithubToken() {
+    if (!confirm('Clear GitHub token and settings from this browser?')) return;
+    localStorage.removeItem(GH_KEY);
+    document.getElementById('gh-token').value = '';
+    updateGhStatus('Cleared. Not configured.', false);
+    toast('Cleared');
+}
+
+function loadGithubSettingsIntoForm() {
+    const s = getGithubSettings();
+    if (s.owner) document.getElementById('gh-owner').value = s.owner;
+    if (s.repo) document.getElementById('gh-repo').value = s.repo;
+    if (s.branch) document.getElementById('gh-branch').value = s.branch;
+    if (s.path) document.getElementById('gh-path').value = s.path;
+    if (s.token) document.getElementById('gh-token').value = s.token;
+    if (s.ready) updateGhStatus(`Configured: ${s.owner}/${s.repo}, branch ${s.branch}. Token saved.`, true);
+    else updateGhStatus('Not configured yet.', false);
+}
+
+function updateGhStatus(msg, ok) {
+    const el = document.getElementById('gh-status');
+    if (!el) return;
+    el.textContent = msg;
+    el.style.background = ok ? '#e8f5e9' : 'var(--cream)';
+    el.style.color = ok ? '#1b5e20' : 'var(--ink-soft)';
+    el.style.borderLeft = ok ? '4px solid #2d6a4f' : '4px solid var(--orange-burnt)';
+    el.style.paddingLeft = '1rem';
+}
+
+async function testGithubConnection() {
+    const s = getGithubSettings();
+    if (!s.ready) { updateGhStatus('Save your settings first.', false); return; }
+    updateGhStatus('Testing…', false);
+    try {
+        const url = `https://api.github.com/repos/${s.owner}/${s.repo}`;
+        const res = await fetch(url, {
+            headers: { Authorization: `Bearer ${s.token}`, Accept: 'application/vnd.github+json' }
+        });
+        if (res.status === 401) { updateGhStatus('✗ Token rejected (401). Check that the token is correct and not expired.', false); return; }
+        if (res.status === 404) { updateGhStatus('✗ Repo not found (404). Check owner/repo names, or token may not have access to this repo.', false); return; }
+        if (!res.ok) { updateGhStatus(`✗ GitHub returned ${res.status}. Check your settings.`, false); return; }
+        const repo = await res.json();
+        updateGhStatus(`✓ Connected to ${repo.full_name}. You're ready to publish.`, true);
+    } catch (e) {
+        updateGhStatus('✗ Network error: ' + e.message, false);
+    }
+}
+
+async function ghGetFileSha(s) {
+    const url = `https://api.github.com/repos/${s.owner}/${s.repo}/contents/${encodeURIComponent(s.path)}?ref=${encodeURIComponent(s.branch)}`;
+    const res = await fetch(url, {
+        headers: { Authorization: `Bearer ${s.token}`, Accept: 'application/vnd.github+json' }
+    });
+    if (res.status === 404) return null;
+    if (!res.ok) throw new Error(`GET file failed: ${res.status}`);
+    const data = await res.json();
+    return data.sha;
+}
+
+function utf8ToBase64(str) {
+    return btoa(unescape(encodeURIComponent(str)));
+}
+
+async function publishViaGithub() {
+    const s = getGithubSettings();
+    if (!s.ready) {
+        document.getElementById('publish-gh-status').textContent = 'GitHub not configured.';
+        return;
+    }
+    const btn = document.getElementById('publish-gh-btn');
+    const statusEl = document.getElementById('publish-gh-status');
+    btn.disabled = true; btn.textContent = 'Publishing…';
+    statusEl.textContent = 'Talking to GitHub…';
+    try {
+        saveAll(); // also save local preview
+        const payload = JSON.stringify(buildContentPayload(), null, 2);
+        const sha = await ghGetFileSha(s);
+        const body = {
+            message: `Update content.json via admin · ${new Date().toISOString()}`,
+            content: utf8ToBase64(payload),
+            branch: s.branch
+        };
+        if (sha) body.sha = sha;
+        const url = `https://api.github.com/repos/${s.owner}/${s.repo}/contents/${encodeURIComponent(s.path)}`;
+        const res = await fetch(url, {
+            method: 'PUT',
+            headers: {
+                Authorization: `Bearer ${s.token}`,
+                Accept: 'application/vnd.github+json',
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(body)
+        });
+        if (!res.ok) {
+            const errText = await res.text();
+            throw new Error(`HTTP ${res.status}: ${errText.slice(0, 200)}`);
+        }
+        const data = await res.json();
+        statusEl.innerHTML = `✓ Published. <a href="${data.commit.html_url}" target="_blank">View commit</a>. The live site updates in 1–2 minutes.`;
+        statusEl.style.color = '#1b5e20';
+        toast('Published to GitHub');
+    } catch (e) {
+        statusEl.textContent = '✗ Publish failed: ' + e.message;
+        statusEl.style.color = '#b3261e';
+        toast('Publish failed', true);
+    } finally {
+        btn.disabled = false; btn.textContent = 'Publish to GitHub Now';
+    }
 }
 function resetAll() {
     if (!confirm('This will reset ALL edits to defaults. Continue?')) return;
